@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#0B41CD">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="人人过关">
+<meta name="format-detection" content="telephone=no">
+<title>吉雷司群 · 人人过关随身练</title>
+<style>
+:root{
+  --blue:#0B41CD;--blue-2:#1E5BE6;--blue-soft:#EAF1FF;--blue-line:#C9D9FB;
+  --ink:#1A2233;--ink-2:#4A5568;--ink-3:#8590A2;--line:#E3E8F0;--bg:#F5F8FC;--card:#FFFFFF;
+  --ok:#15803D;--ok-bg:#E7F6EC;--bad:#B42318;--bad-bg:#FDECEA;--warn:#B54708;--warn-bg:#FEF4E6;
+  --radius:12px;--radius-s:8px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",sans-serif;
+  font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit}
+#app{max-width:640px;margin:0 auto;min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:8px}
+.top h1{font-size:17px;margin:0;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .back{background:transparent;border:0;color:#fff;padding:6px 8px 6px 0;font-size:15px;cursor:pointer;min-height:36px}
+.top .tag{font-size:13px;background:rgba(255,255,255,.18);padding:2px 10px;border-radius:999px;white-space:nowrap}
+.top .tag.red{background:#fff;color:var(--bad);font-weight:600}
+.wrap{padding:14px}
+.hero{background:linear-gradient(160deg,#0B41CD 0%,#1E5BE6 100%);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 18px 22px}
+.hero h1{margin:0;font-size:22px;font-weight:700;letter-spacing:.5px}
+.hero p{margin:4px 0 0;opacity:.88;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 0}
+.stat{background:rgba(255,255,255,.14);border-radius:var(--radius-s);padding:8px 6px;text-align:center}
+.stat b{display:block;font-size:18px;line-height:1.3}
+.stat span{font-size:12px;opacity:.85}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px}
+.mode{display:flex;gap:12px;align-items:flex-start;cursor:pointer;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:10px}
+.mode:active{background:var(--blue-soft)}
+.mode .no{flex:none;width:36px;height:36px;border-radius:10px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:700}
+.mode h3{margin:0;font-size:16px}
+.mode p{margin:2px 0 0;font-size:13px;color:var(--ink-2)}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-s);padding:10px 4px;text-align:center;font-size:13px;cursor:pointer}
+.tool b{display:block;font-size:16px;color:var(--blue)}
+.sec-title{font-size:13px;color:var(--ink-3);margin:18px 2px 8px;letter-spacing:.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{border:1px solid var(--blue-line);background:#fff;color:var(--ink-2);border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer;min-height:34px}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.link{background:none;border:0;color:var(--blue);font-size:14px;cursor:pointer;padding:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:10px;padding:10px 16px;font-size:15px;cursor:pointer;min-height:44px}
+.btn.ghost{background:#fff;color:var(--blue)}
+.btn.gray{background:#fff;color:var(--ink-2);border-color:var(--line)}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.q-meta{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink-3);margin-bottom:8px;flex-wrap:wrap}
+.badge{font-size:12px;border-radius:6px;padding:1px 8px;background:var(--blue-soft);color:var(--blue)}
+.badge.multi{background:var(--warn-bg);color:var(--warn)}
+.badge.blank{background:#EEE9FB;color:#5B3CC4}
+.badge.topic{background:#F1F3F7;color:var(--ink-2)}
+.q-stem{font-size:17px;font-weight:600;margin:0 0 12px;line-height:1.6}
+.slot{display:inline-block;min-width:2.6em;border-bottom:2px solid #8F7BE0;color:#5B3CC4;text-align:center;font-weight:700;margin:0 2px;line-height:1.3}
+.opt{display:flex;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px;margin-bottom:9px;cursor:pointer;font-size:15px;line-height:1.5;align-items:flex-start}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--blue-line);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--blue);font-weight:600;margin-top:-1px}
+.opt.multi .k{border-radius:6px}
+.opt.sel{border-color:var(--blue);background:var(--blue-soft)}
+.opt.sel .k{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+.bl{display:flex;gap:10px;align-items:center;margin-bottom:9px}
+.bl .no{flex:none;width:30px;height:30px;border-radius:8px;background:#EEE9FB;color:#5B3CC4;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.bl input{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--blue-line);border-radius:10px;min-height:44px;background:#fff;color:var(--ink)}
+.bl input:focus{outline:2px solid var(--blue);outline-offset:0;border-color:var(--blue)}
+.bl input.ok{border-color:var(--ok);background:var(--ok-bg);color:#0F5A2B}
+.bl input.bad{border-color:var(--bad);background:var(--bad-bg);color:#8A1C12}
+.bl .ans{flex:none;font-size:13px;color:var(--ok);max-width:42%;line-height:1.35}
+.verdict{border-radius:10px;padding:12px;margin-top:4px;font-size:15px}
+.verdict.ok{background:var(--ok-bg);color:#0F5A2B}
+.verdict.bad{background:var(--bad-bg);color:#8A1C12}
+.verdict.half{background:var(--warn-bg);color:#7A3306}
+.verdict.view{background:var(--blue-soft);color:#0A3496}
+.verdict b{font-weight:700}
+.explain{margin-top:8px;color:var(--ink);font-size:14.5px}
+.src{display:block;margin-top:6px;color:var(--ink-3);font-size:12.5px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.bar-in{max-width:640px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.bar-in .btn{flex:1;padding:10px 8px}
+.bar-in .mid{flex:none;min-width:76px;text-align:center;font-size:14px;color:var(--ink-2);background:none;border:0;cursor:pointer;padding:8px 4px}
+.progress{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin:0 0 12px}
+.progress i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.sheet-mask{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:640px;max-height:78vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 4px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
+.cell{border:1px solid var(--line);background:#fff;border-radius:8px;height:40px;font-size:14px;cursor:pointer}
+.cell.done{background:var(--blue-soft);border-color:var(--blue-line);color:var(--blue)}
+.cell.r{background:var(--ok-bg);border-color:#A7DDB7;color:var(--ok)}
+.cell.w{background:var(--bad-bg);border-color:#F3B4AD;color:var(--bad)}
+.cell.cur{outline:2px solid var(--blue);outline-offset:1px}
+.enav{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-bottom:12px}
+.enav .cell{height:34px;padding:0;font-size:13px}
+.enav .sep{grid-column:1/-1;font-size:12px;color:var(--ink-3);margin-top:2px}
+.link.inl{padding:0 2px}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--ink-3);margin-top:6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.big-score{text-align:center;padding:18px 0 8px}
+.big-score b{font-size:56px;color:var(--blue);line-height:1}
+.big-score span{font-size:18px;color:var(--ink-2)}
+.pass{display:inline-block;margin-top:8px;border-radius:999px;padding:3px 14px;font-size:15px;font-weight:700}
+.pass.y{background:var(--ok-bg);color:var(--ok)}
+.pass.n{background:var(--bad-bg);color:var(--bad)}
+.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14.5px;gap:10px}
+.kv:last-child{border-bottom:0}
+.meter{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:4px}
+.meter i{display:block;height:100%;background:var(--blue)}
+.meter.low i{background:var(--bad)}
+.meter.mid i{background:#D97706}
+.meter.high i{background:var(--ok)}
+.rv{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:#fff}
+.rv-h{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--ink-3);flex-wrap:wrap}
+.rv-h .pts{margin-left:auto;font-weight:700}
+.pts.ok{color:var(--ok)}.pts.bad{color:var(--bad)}.pts.half{color:var(--warn)}
+.rv-s{font-size:15px;font-weight:600;margin:4px 0 6px}
+.rv-a{font-size:14px;color:var(--ink-2)}
+.rv-o{font-size:13.5px;color:var(--ink-2);margin:2px 0}
+.rv-o.c{color:var(--ok);font-weight:600}
+.rv-o.x{color:var(--bad);text-decoration:line-through}
+.empty{text-align:center;color:var(--ink-3);padding:40px 0;font-size:15px}
+.note{font-size:13px;color:var(--ink-3)}
+.warnbox{background:var(--warn-bg);color:#7A3306;border-radius:10px;padding:10px 12px;font-size:14px}
+.infobox{background:var(--blue-soft);color:#0A3496;border-radius:10px;padding:10px 12px;font-size:14px}
+.redbox{background:var(--bad-bg);color:#7A1A12;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.55}
+input[type=number]{font:inherit;width:90px;padding:6px 10px;border:1px solid var(--blue-line);border-radius:8px;min-height:36px}
+textarea{font:inherit;font-size:15px;width:100%;min-height:96px;padding:10px;border:1px solid var(--blue-line);border-radius:10px;resize:vertical;background:#fff}
+.case{display:block;width:100%;text-align:left;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin-bottom:10px}
+.case .cno{font-size:12px;color:var(--blue);font-weight:700;letter-spacing:1px}
+.case h3{margin:2px 0 2px;font-size:15.5px;line-height:1.45}
+.case p{margin:0;font-size:13px;color:var(--ink-2)}
+.case .done{float:right;font-size:12px;color:var(--ok);background:var(--ok-bg);border-radius:6px;padding:0 8px}
+.case .off{font-size:11.5px;border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:1px}
+.off.y{background:var(--ok-bg);color:var(--ok)}
+.off.n{background:#F1F3F7;color:var(--ink-3)}
+.h4{font-size:14px;color:var(--blue);font-weight:700;margin:0 0 6px}
+.p{margin:0;font-size:15px}
+ul.b,ol.b{margin:6px 0 0;padding-left:20px}
+ul.b li,ol.b li{margin:4px 0;font-size:15px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14.5px;cursor:pointer}
+.chk:last-child{border-bottom:0}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.kw span{font-size:12.5px;border-radius:6px;padding:1px 8px}
+.kw .hit{background:var(--ok-bg);color:var(--ok)}
+.kw .miss{background:#F1F3F7;color:var(--ink-3)}
+table.ref{width:100%;border-collapse:collapse;font-size:14px}
+table.ref td{border-bottom:1px solid var(--line);padding:9px 4px;vertical-align:top}
+table.ref td:first-child{width:28%;font-weight:600;color:var(--blue);padding-right:8px}
+table.ref .s{display:block;color:var(--ink-3);font-size:12px;margin-top:2px}
+.foot{text-align:center;color:var(--ink-3);font-size:12px;padding:18px 12px 6px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(26,34,51,.92);color:#fff;padding:8px 16px;border-radius:999px;font-size:14px;z-index:60;pointer-events:none}
+.fav-on{color:var(--warn)!important;border-color:#F5C98A!important;background:var(--warn-bg)!important}
+.gate{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}
+.gate h1{font-size:21px;margin:0 0 4px;color:var(--blue)}
+.gate .sub{color:var(--ink-3);font-size:13px;margin:0 0 16px}
+.gate .card p{margin:0 0 10px;font-size:15px;line-height:1.7}
+.gate .card p:last-child{margin-bottom:0}
+@media (min-width:520px){.grid{grid-template-columns:repeat(8,1fr)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>const DATA={"questions":[{"id":1,"topic":"作用机制","type":"single","stem":"吉雷司群（Giredestrant）属于哪一类内分泌治疗药物？","explain":"幻灯把吉雷司群定位为下一代口服SERD（oSERD），完全ER拮抗。B是SERM（如他莫昔芬），C是AI，D是一代SERD氟维司群。","source":"幻灯第4页（内分泌辅助治疗的演进历程与疗效瓶颈）","options":["一代SERD，需肌内注射","下一代口服SERD（oSERD），完全ER拮抗","芳香化酶抑制剂（AI），抑制雌激素合成","SERM，部分ER拮抗"],"answer":"B"},{"id":2,"topic":"作用机制","type":"single","stem":"幻灯对辅助内分泌治疗现状的概括是：","explain":"第4页原话：「辅助内分泌治疗，ET骨架20年未有突破」，这也是后面「二十年破局」的由来。","source":"幻灯第4页","options":["「辅助内分泌治疗已无需ET骨架」","「辅助内分泌治疗，ET骨架20年未有突破」","「辅助内分泌治疗，ET骨架10年未有突破」","「ET骨架已被CDK4/6抑制剂取代」"],"answer":"B"},{"id":3,"topic":"作用机制","type":"multi","stem":"关于内分泌治疗药物的演进，下列对应正确的是（多选）：","explain":"吉雷司群是下一代口服SERD，完全ER拮抗，不是部分拮抗，所以D错。","source":"幻灯第4页","options":["一代SERD氟维司群——完全ER拮抗，肌注","AI——抑制雌激素合成","SERM——部分ER拮抗","吉雷司群——部分ER拮抗，口服"],"answer":"ABC"},{"id":4,"topic":"作用机制","type":"blank","stem":"吉雷司群三重作用机制（12个字，按顺序）：____、____、____。","explain":"第一步完全拮抗，占住ER受体；第二步强力固定，让ER在细胞核里动不了；第三步深度降解，更快、更彻底地清除ER。这是第8页KM要求能完整说出的12字机制。","source":"幻灯第5、8页（备注KM）","blanks":[["完全拮抗"],["强力固定"],["深度降解"]]},{"id":5,"topic":"作用机制","type":"single","stem":"三重机制中的第一步是：","explain":"顺序是完全拮抗→强力固定→深度降解。D是AI的机制，不属于吉雷司群。","source":"幻灯第6、8页备注","options":["完全拮抗：先占住ER受体，雌激素结合不上","强力固定：把ER锁在细胞核里","深度降解：清除ER受体","抑制芳香化酶：减少雌激素合成"],"answer":"A"},{"id":6,"topic":"作用机制","type":"single","stem":"「完全拮抗」的含义是：","explain":"第6页备注：拮抗就是药物先占住ER受体上雌激素要结合的位置，雌激素结合不上，ER受体启动不了，肿瘤细胞的生长信号被切断。","source":"幻灯第6页备注","options":["抑制芳香化酶，减少体内雌激素合成","直接杀伤肿瘤细胞，与ER无关","药物先占住ER受体上雌激素要结合的位置，雌激素结合不上，ER受体启动不了，生长信号被切断","对ER部分拮抗、部分激动"],"answer":"C"},{"id":7,"topic":"作用机制","type":"blank","stem":"无论ESR1突变与否，吉雷司群均能让____%的患者实现ER结合率>____%。","explain":"第6页KM要求准确表达「78%的患者ER结合率>90%」（第5页写作78.6%）。也就是说这些患者九成以上的ER受体都被吉雷司群占住了。","source":"幻灯第5、6页（备注KM）","blanks":[["78","78.6"],["90"]]},{"id":8,"topic":"作用机制","type":"single","stem":"关于氟维司群的ER结合情况，幻灯给出的数据是：","explain":"B是吉雷司群的数据。KM要求能清晰对比氟维司群「仅56%的患者ER结合率>75%，对突变型ER亲和力下降至2.5%」。","source":"幻灯第6页（备注KM）","options":["56%的患者ER结合率>90%，对突变型ER亲和力不变","仅56%的患者ER结合率>75%，对突变型ER亲和力下降至2.5%","90%的患者ER结合率>75%","78%的患者ER结合率>90%"],"answer":"B"},{"id":9,"topic":"作用机制","type":"blank","stem":"吉雷司群拮抗ERα的IC50为____ nM，在口服SERD中最低。","explain":"吉雷司群IC50为0.05 nM（即50 pM），在所列口服SERD中最低，拮抗作用效力最强。","source":"幻灯第6页（备注KM）","blanks":[["0.05","50pm","50皮摩尔"]]},{"id":10,"topic":"作用机制","type":"single","stem":"吉雷司群的ER拮抗能力是依仑司群的多少倍？","explain":"吉雷司群0.05 nM vs 依仑司群3.0 nM，3.0÷0.05=60倍。7倍是降解能力（DC50）的比较。","source":"幻灯第6页（备注KM）","options":["7倍","30倍","60倍","12倍"],"answer":"C"},{"id":11,"topic":"作用机制","type":"single","stem":"「吉雷司群ER拮抗能力60倍于依仑司群」是怎么算出来的？","explain":"备注原话：这个60倍是用依仑司群的3.0除以吉雷司群的0.05算出来的。B算出的是降解能力约7倍；D算出来是12倍。","source":"幻灯第6页备注","options":["氟维司群清除半衰期2.2 ÷ 吉雷司群1.8","依仑司群IC50 3.0 ÷ 吉雷司群IC50 0.05","氟维司群DC50 0.44 ÷ 吉雷司群DC50 0.06","艾拉司群IC50 0.6 ÷ 吉雷司群IC50 0.05"],"answer":"B"},{"id":12,"topic":"作用机制","type":"multi","stem":"根据幻灯中的ERα IC50表，下列对应正确的是（多选）：","explain":"表中依仑司群为3.0 nM，不是0.3。另外Amcenestrant也是0.2 nM。","source":"幻灯第6页","options":["Camizestrant 0.2 nM","艾拉司群 0.6 nM","依仑司群 0.3 nM","吉雷司群 0.05 nM"],"answer":"ABD"},{"id":13,"topic":"作用机制","type":"single","stem":"IC50的含义是：","explain":"B是DC50，C是清除半衰期。IC50数值越小，说明用很少的药就能达到效果。","source":"幻灯第6页备注","options":["让ER受体减少一半所需的时间","把肿瘤细胞的增殖抑制掉一半所需的药物浓度，数值越小药物越强","药物血浆浓度下降一半所需的时间","让ER受体减少一半所需的药物浓度"],"answer":"B"},{"id":14,"topic":"作用机制","type":"single","stem":"关于ESR1突变（幻灯备注里的背景知识），正确的是：","explain":"备注解释了ESR1突变：突变受体不依赖雌激素也能工作，这是很多内分泌药物后期失效的重要原因。幻灯也写到氟维司群对突变型ER亲和力下降至2.5%。","source":"幻灯第6页备注","options":["ESR1突变会让氟维司群与ER的亲和力增强","突变后的ER受体必须结合雌激素才能被激活","部分患者用内分泌药物一段时间后ER受体基因发生突变，突变受体即使没有雌激素也能自己进入工作状态，是很多内分泌药物后期失效的重要原因","ESR1突变只在初诊时出现，治疗过程中不会出现"],"answer":"C"},{"id":15,"topic":"作用机制","type":"single","stem":"「强力固定」是指：","explain":"第7页：吉雷司群结合ER受体后，极大损害ER受体在细胞核内的物理移动性和扩散能力，物理性固定「锁死」ER受体，阻断下一步的转录启动。","source":"幻灯第7页（备注KM）","options":["吉雷司群加速ER受体合成","吉雷司群固定芳香化酶，减少雌激素合成","吉雷司群结合ER后极大降低ER在细胞核内的移动和扩散能力，把ER锁死，阻断下一步转录启动","吉雷司群把ER固定在细胞膜上，阻止雌激素进入细胞"],"answer":"C"},{"id":16,"topic":"作用机制","type":"single","stem":"吉雷司群的「强力固定」发生在什么时候？","explain":"KM要求准确表达「固定发生在ER受体被降解清除之前」：ER还没被清除时，就已经没法启动下一步转录了。","source":"幻灯第7页（备注KM）","options":["在ER受体被降解清除之后","与降解同时，且只发生在细胞质","在ER受体被降解清除之前","只在ER受体全部降解后才出现"],"answer":"C"},{"id":17,"topic":"作用机制","type":"multi","stem":"吉雷司群对哪些类型的ER受体均有强力固定能力（多选）？","explain":"第7页：吉雷司群对野生型ER、单突变型和双突变型ESR1受体均有强力固定能力。HER2不是ER受体。","source":"幻灯第7页（备注KM）","options":["野生型ER","单突变型ESR1受体","HER2受体","双突变型ESR1受体"],"answer":"ABD"},{"id":18,"topic":"作用机制","type":"single","stem":"在F404L/D538G双突变ESR1受体的实验中，氟维司群的表现是：","explain":"第7页：氟维司群对双突变ESR1受体失去固定能力，而吉雷司群依然强力固定。","source":"幻灯第7页","options":["对双突变ESR1受体失去固定能力","与吉雷司群相当","固定能力强于吉雷司群","可完全降解该受体"],"answer":"A"},{"id":19,"topic":"作用机制","type":"blank","stem":"ER受体移动能力实验中，吉雷司群组ER受体的移动能力只有____左右，比其他组都低，说明大部分ER被固定住。","explain":"备注：纵坐标是ER受体移动能力，吉雷司群组只有40左右，比其他线条都低。","source":"幻灯第7页备注","blanks":[["40"]]},{"id":20,"topic":"作用机制","type":"single","stem":"为什么ER受体在细胞核里能不能自由移动很重要？","explain":"第7页备注：ER受体在细胞核里能不能自由移动，直接决定了它能不能启动转录。","source":"幻灯第7页备注","options":["移动能力决定药物能否口服吸收","移动能力决定体内雌激素的合成量","ER被激活后要在细胞核里移动、找到DNA上对应的位置才能启动下游基因转录，移动能力直接决定能否启动转录","移动能力与基因转录无关"],"answer":"C"},{"id":21,"topic":"作用机制","type":"blank","stem":"吉雷司群ERα降解的DC50为____ nM，氟维司群为____ nM。","explain":"DC50数值越小越强。0.44÷0.06约等于7，即吉雷司群降解能力是氟维司群和卡米司群的7倍。","source":"幻灯第8页（备注KM）","blanks":[["0.06"],["0.44"]]},{"id":22,"topic":"作用机制","type":"single","stem":"吉雷司群的ER降解能力是氟维司群和卡米司群的几倍？","explain":"KM：准确表达「降解能力是氟维司群和卡米司群的7倍（0.06 vs 0.44 nM）」。60倍是拮抗能力（IC50）对依仑司群的比较。","source":"幻灯第8页（备注KM）","options":["60倍","7倍","1.2倍","2倍"],"answer":"B"},{"id":23,"topic":"作用机制","type":"single","stem":"DC50的含义是：","explain":"B是IC50，C是清除半衰期。KM要求能解释DC50的含义。","source":"幻灯第8页（备注KM）","options":["药物达到最高血药浓度的时间","把肿瘤细胞增殖抑制一半所需的药物浓度","ER受体减少一半所需要的时间","让ER受体减少一半所需要的药物浓度，数值越小越强"],"answer":"D"},{"id":24,"topic":"作用机制","type":"blank","stem":"吉雷司群ER清除半衰期缩短至____小时，氟维司群为____小时。","explain":"清除半衰期指ER受体减少一半所需的时间，吉雷司群1.8小时、氟维司群2.2小时，吉雷司群清除ER更快。","source":"幻灯第8页（备注KM）","blanks":[["1.8"],["2.2"]]},{"id":25,"topic":"作用机制","type":"single","stem":"从ER降解速度曲线看，吉雷司群作用24小时后，ER蛋白相对水平（不加药为1.0）约为：","explain":"备注：紫色的吉雷司群下降得最快、降得最低，24小时从1.0降到0.2左右，大约八成的ER受体被清除了。","source":"幻灯第8页备注","options":["约0.5","仍为1.0","约0.2，即约八成ER受体被清除","约0.8"],"answer":"C"},{"id":26,"topic":"作用机制","type":"single","stem":"吉雷司群结合后ER受体为什么会被更快清除（背景知识）？","explain":"第8页备注背景：细胞有一套机制会识别并清除结构异常的蛋白，吉雷司群结合ER后改变了其结构，细胞就加快把它清除。","source":"幻灯第8页备注","options":["吉雷司群改变了ER受体结构，细胞把它识别为结构错误的蛋白并加快清除","吉雷司群抑制ER的合成基因","吉雷司群提高体内雌激素水平","吉雷司群直接切断DNA"],"answer":"A"},{"id":27,"topic":"作用机制","type":"single","stem":"ER受体被深度降解后，肿瘤细胞要恢复信号需要：","explain":"备注：ER受体被清除以后，肿瘤细胞要重新合成新的受体才能恢复信号，这样可以防止转录过程重新启动（第5页：防止转录循环复苏）。","source":"幻灯第5、8页","options":["等待吉雷司群代谢完","重新合成新的ER受体","激活HER2受体","提高芳香化酶活性"],"answer":"B"},{"id":28,"topic":"作用机制","type":"multi","stem":"关于三重机制每一步的作用，正确的是（多选）：","explain":"备注总结：三步连在一起，是吉雷司群单药就能实现强效抗肿瘤增殖的机制基础。D描述的是AI。","source":"幻灯第8页备注","options":["完全拮抗：占住ER受体，让雌激素结合不上","深度降解：通过抑制芳香化酶减少雌激素","深度降解：更快、更彻底地清除ER受体","强力固定：让ER受体在细胞核里动不了，无法启动转录"],"answer":"ACD"},{"id":29,"topic":"作用机制","type":"multi","stem":"根据机制示意图，吉雷司群在上游强效抑制ER可带来（多选）：","explain":"第5页示意图「上游：强效抑制ER」列了四条：阻断源头信号、减少基因转录、减弱CDK4/6通路激活、抑制细胞增殖。","source":"幻灯第5页（机制图）","options":["激活PI3K通路","减少基因转录","阻断源头信号","抑制细胞增殖","减弱CDK4/6通路激活"],"answer":"BCDE"},{"id":30,"topic":"作用机制","type":"single","stem":"机制图中，ER介导的基因转录被阻断后，下游哪条通路活性降低，使细胞周期进程受阻？","explain":"示意图：ER介导的基因转录（促增殖基因）被阻断→下游CDK4/6通路活性降低（Cyclin D、CDK4/6、Rb、E2F）→细胞周期进程受阻→抑制肿瘤细胞增殖。","source":"幻灯第5页（机制图）","options":["Cyclin D–CDK4/6–Rb–E2F","PI3K–AKT–mTOR","HER2–HER3","RAS–MAPK"],"answer":"A"},{"id":31,"topic":"作用机制","type":"single","stem":"早期部分总结中，「深度降解」契合早期治疗的什么需求？","explain":"第26页：深度降解——更深的ER受体降解率和更快的降解速度，抗增殖彻底，契合早期治疗预防耐药需求。","source":"幻灯第26页（早期部分总结）","options":["抗增殖彻底，契合早期治疗预防耐药的需求","快速缩小晚期内脏转移灶","降低骨折风险","替代辅助化疗"],"answer":"A"},{"id":32,"topic":"作用机制","type":"single","stem":"早期部分总结中，「完全拮抗」的表述是：","explain":"第26页：完全拮抗——对野生型及ESR1突变ER一致的>90%受体占位，近乎完全结合ER受体。","source":"幻灯第26页","options":["对野生型>90%，对突变型<50%","受体占位>75%","只对ESR1突变型有效","对野生型及ESR1突变ER一致的>90%受体占位，近乎完全结合ER受体"],"answer":"D"},{"id":33,"topic":"上市规划","type":"single","stem":"幻灯中，吉雷司群在中国获批与美国相比：","explain":"第10页标题：吉雷司群中国仅比美国获批晚6个月。时间轴上美国lidERA获批在2026年11月底，中国乐观预期在2027年5月30日。","source":"幻灯第10页","options":["同步获批","早6个月","仅晚6个月","晚12个月"],"answer":"C"},{"id":34,"topic":"上市规划","type":"blank","stem":"吉雷司群在中国预计____年上半年获批，____年国谈执行。","explain":"第10页标题：2027H1获批与2028国谈执行。","source":"幻灯第10页","blanks":[["2027"],["2028"]]},{"id":35,"topic":"上市规划","type":"single","stem":"中国目前计划注册上市吉雷司群的哪项研究？","explain":"第10页注：中国未加入evERA全球三期注册研究，目前仅计划注册上市lidERA。","source":"幻灯第10页","options":["仅evERA（晚期二线）","lidERA与evERA同时","两项都不计划","仅lidERA（早期辅助）"],"answer":"D"},{"id":36,"topic":"上市规划","type":"single","stem":"幻灯对evERA研究在中国的说明是：","explain":"第10页注：*中国未加入evERA全球三期注册研究，目前仅计划注册上市lidERA。","source":"幻灯第10页","options":["evERA已在中国获批","中国未加入evERA全球三期注册研究","中国是evERA最大的入组国家","evERA是仅在中国开展的研究"],"answer":"B"},{"id":37,"topic":"上市规划","type":"single","stem":"evERA研究的人群与方案是：","explain":"B是lidERA。evERA是晚期二线、携带ESR1突变患者，Gire+依维莫司 vs ET+依维莫司。","source":"幻灯第10页","options":["晚期一线，吉雷司群联合CDK4/6抑制剂","晚期二线、携带ESR1突变的HR+/HER2-乳腺癌，吉雷司群+依维莫司 vs ET+依维莫司","早期辅助、I–III期中高复发风险，吉雷司群单药5年 vs ET","新辅助治疗，吉雷司群联合化疗"],"answer":"B"},{"id":38,"topic":"上市规划","type":"single","stem":"lidERA研究的人群与方案是：","explain":"第10页：lidERA早期辅助治疗，I–III期具有中高复发风险的HR+HER2-乳腺癌患者，单药5年治疗（vs ET）。","source":"幻灯第10页","options":["新辅助化疗后未达pCR的患者","转移性一线，联合哌柏西利","早期辅助治疗，I–III期具有中高复发风险的HR+/HER2-乳腺癌，单药5年治疗（vs ET）","晚期二线，携带ESR1突变，联合依维莫司"],"answer":"C"},{"id":39,"topic":"上市规划","type":"blank","stem":"时间轴上，吉雷司群在中国递交上市申请（China Filing）的日期标注为____月____日。","explain":"第10页时间轴：中国旗标「9th Apr filling」，即4月9日递交。","source":"幻灯第10页","blanks":[["4","04"],["9","09"]]},{"id":40,"topic":"上市规划","type":"single","stem":"时间轴上，美国lidERA（早期乳腺癌）获批时间预计为：","explain":"美国旗标：lidERA Approval——End of Nov 2026；evERA Approval——End of Dec 2026。C、D是中国lidERA的乐观与基准预期。","source":"幻灯第10页","options":["2027年8月30日","2026年12月底","2026年11月底","2027年5月30日"],"answer":"C"},{"id":41,"topic":"上市规划","type":"single","stem":"时间轴上，美国evERA（晚期乳腺癌）获批时间预计为：","explain":"美国旗标在mBC一栏：evERA Approval——End of Dec 2026。","source":"幻灯第10页","options":["暂无计划","2027年5月30日","2026年12月底","2026年11月底"],"answer":"C"},{"id":42,"topic":"上市规划","type":"multi","stem":"关于中国lidERA的获批与准入预期，正确的是（多选）：","explain":"第10页中国旗标：lidERA BEST 30th May、lidERA BASE 30th Aug（均在2027年），之后NRDL Inclusion，2028国谈执行。4月9日是递交申请（filing）。","source":"幻灯第10页","options":["乐观预期（BEST）为2027年5月30日","计划于2028年国谈执行（进入医保）","基准预期为2026年4月9日","基准预期（BASE）为2027年8月30日"],"answer":"ABD"},{"id":43,"topic":"上市规划","type":"single","stem":"幻灯对lidERA的定位语是：","explain":"第10页：lidERA是25年来首个颠覆性的ET方案，HR=0.7。","source":"幻灯第10页","options":["「lidERA是首个用于晚期一线的口服SERD研究」","「lidERA是首个头对头对比CDK4/6抑制剂的研究」","「lidERA是10年来首个联合CDK4/6抑制剂的方案」","「lidERA是25年来首个颠覆性的ET方案，HR=0.7」"],"answer":"D"},{"id":44,"topic":"研究设计","type":"single","stem":"lidERA的研究类型是：","explain":"第11页：一项全球性、随机、开放标签、多中心III期临床试验。","source":"幻灯第11页（lidERA研究设计）","options":["单臂II期试验","全球性、随机、开放标签、多中心III期临床试验","中国单中心IV期研究","双盲、安慰剂对照II期试验"],"answer":"B"},{"id":45,"topic":"研究设计","type":"blank","stem":"lidERA共入组____例患者，按____:1随机分组。","explain":"N=4170，R 1:1：吉雷司群组2084例、SOC ET组2086例。","source":"幻灯第11、12页","blanks":[["4170"],["1"]]},{"id":46,"topic":"研究设计","type":"blank","stem":"lidERA中吉雷司群的给药方案是____ mg，口服，每日一次。","explain":"Giredestrant 30 mg PO QD。","source":"幻灯第11页","blanks":[["30"]]},{"id":47,"topic":"研究设计","type":"multi","stem":"lidERA对照组的SOC ET可以是哪些药物（多选）？","explain":"第11页：SOC ET为他莫昔芬/阿那曲唑/来曲唑/依西美坦，不包括氟维司群。","source":"幻灯第11页","options":["来曲唑","他莫昔芬","依西美坦","阿那曲唑","氟维司群"],"answer":"ABCD"},{"id":48,"topic":"研究设计","type":"single","stem":"lidERA的主要终点是：","explain":"主要终点IDFS（排除第二原发非乳腺癌）；DRFI、OS是关键次要终点。","source":"幻灯第11页","options":["IDFS（排除第二原发非乳腺癌）","OS","DRFI","pCR"],"answer":"A"},{"id":49,"topic":"研究设计","type":"multi","stem":"lidERA的关键次要终点包括（多选）：","explain":"关键次要终点：DFS、DRFI、IDFS（包括第二原发非乳腺浸润性癌）、LRRFI、OS、安全性。ORR是晚期研究常用终点。","source":"幻灯第11页","options":["LRRFI","DFS","ORR","DRFI","OS"],"answer":"ABDE"},{"id":50,"topic":"研究设计","type":"multi","stem":"lidERA的分层因素包括（多选）：","explain":"分层因素：风险分级、地区（美国/加拿大/西欧 vs 亚太 vs 其他）、既往化疗、绝经状态。","source":"幻灯第11页","options":["地区","既往化疗（无 vs 有）","ESR1突变状态","风险分级（中危 vs 高危）","绝经状态"],"answer":"ABDE"},{"id":51,"topic":"研究设计","type":"single","stem":"下列哪项符合lidERA的关键入选标准？","explain":"关键入选：ER+/HER2-早期乳腺癌，I–III期，pN0需伴高危特征或淋巴结阳性，绝经前或绝经后均可，12个月内接受过手术，必要时（新）辅助化疗。","source":"幻灯第11页","options":["必须携带ESR1突变","仅限II–III期淋巴结阳性患者","仅限绝经后患者","ER阳性、HER2阴性早期乳腺癌，I–III期，12个月内接受过乳腺癌手术"],"answer":"D"},{"id":52,"topic":"研究设计","type":"multi","stem":"lidERA中，pN0患者需pT>1厘米且具备以下至少一项（pT4N0另可入组）。属于这些高危特征的是（多选）：","explain":"pN0且pT>1厘米且分级为3级，或Ki67≥20%，或基因组检测高分，或pT4N0。年龄不是入组高危特征。","source":"幻灯第11页","options":["Ki67≥20%","基因组检测高分（OncotypeDx≥26或高风险MammaPrint）","年龄>65岁","组织学3级"],"answer":"ABD"},{"id":53,"topic":"研究设计","type":"blank","stem":"lidERA中ER阳性的定义是免疫组化检测≥____%阳性细胞。","explain":"第11页注：ER阳性定义为免疫组织化学检测≥1%阳性细胞。基线里ER低表达（1–10%）约2%。","source":"幻灯第11页","blanks":[["1"]]},{"id":54,"topic":"研究设计","type":"single","stem":"入组前已接受过ET±CDK4/6抑制剂治疗的患者，lidERA允许的最长时间是：","explain":"第11页：允许最长12周的ET±CDK4/6抑制剂治疗。","source":"幻灯第11页","options":["2年","不允许","12个月","12周"],"answer":"D"},{"id":55,"topic":"研究设计","type":"single","stem":"lidERA中，接受AI或吉雷司群治疗的绝经前患者：","explain":"第11页注：接受芳香化酶抑制剂或giredestrant治疗的绝经前患者，必须使用获批的黄体生成素释放激素激动剂进行卵巢功能抑制。","source":"幻灯第11、24页","options":["不需要卵巢功能抑制","必须联合CDK4/6抑制剂","必须使用获批的LHRH激动剂进行卵巢功能抑制（OFS）","只能使用他莫昔芬"],"answer":"C"},{"id":56,"topic":"研究设计","type":"blank","stem":"lidERA的入组时间为____年8月至____年9月。","explain":"第11页注：入组时间2021年8月至2023年9月。","source":"幻灯第11页","blanks":[["2021"],["2023"]]},{"id":57,"topic":"研究设计","type":"single","stem":"lidERA的治疗与随访安排是：","explain":"第11页：至少5年治疗周期，5年随访期，之后长期随访。","source":"幻灯第11页","options":["至少5年治疗周期，5年随访期","3年治疗后改为NSAI","1年治疗","2年治疗，3年随访"],"answer":"A"},{"id":58,"topic":"研究设计","type":"single","stem":"lidERA同时在进行的开放标签substudy评估的是：","explain":"第11页：一项开放标签的substudy也在进行中，评估Giredestrant与阿贝西利联合使用的安全性和有效性。","source":"幻灯第11页","options":["吉雷司群联合哌柏西利用于晚期","吉雷司群联合依维莫司","吉雷司群联合曲妥珠单抗","吉雷司群与阿贝西利联合使用的安全性和有效性"],"answer":"D"},{"id":59,"topic":"研究设计","type":"single","stem":"lidERA两组的基线人口统计学资料和特征：","explain":"第12页标题：基线人口统计学资料和特征保持均衡。","source":"幻灯第12页","options":["保持均衡","吉雷司群组高危患者显著更多","对照组III期比例是吉雷司群组的两倍","吉雷司群组明显更年轻"],"answer":"A"},{"id":60,"topic":"研究设计","type":"blank","stem":"lidERA患者的中位年龄为____岁。","explain":"两组中位年龄均为54.0岁（范围22–91 vs 25–89）。","source":"幻灯第12页","blanks":[["54","54.0"]]},{"id":61,"topic":"研究设计","type":"single","stem":"lidERA中，高风险患者约占：","explain":"高风险69.5% vs 69.4%，中风险30.5% vs 30.6%（第24页概括为高危70%、中危30%）。","source":"幻灯第12、24页","options":["约30%","约50%","约70%（69.5% vs 69.4%）","约90%"],"answer":"C"},{"id":62,"topic":"研究设计","type":"single","stem":"lidERA中，绝经前患者约占：","explain":"绝经前41.0% vs 40.4%，绝经后59.0% vs 59.6%。","source":"幻灯第12页","options":["约41%（41.0% vs 40.4%）","约80%","约20%","约60%"],"answer":"A"},{"id":63,"topic":"研究设计","type":"single","stem":"lidERA中，亚太地区患者占比为：","explain":"亚太地区两组均为26.1%。22.1%是吉雷司群组「亚裔」种族的占比，41.3%是美国/加拿大/西欧。","source":"幻灯第12页","options":["41.3%","26.1%","22.1%","12.3%"],"answer":"B"},{"id":64,"topic":"研究设计","type":"single","stem":"lidERA中，既往接受过化疗的患者约占：","explain":"既往化疗：有81.0% vs 78.4%。第24页概括为新辅助/辅助化疗约86%（口径不同）。","source":"幻灯第12页","options":["约20%","约50%","约95%","约80%（81.0% vs 78.4%）"],"answer":"D"},{"id":65,"topic":"研究设计","type":"multi","stem":"lidERA吉雷司群组手术时AJCC分期分布，正确的是（多选）：","explain":"吉雷司群组I期254例（12.3%）、II期1013例（49.0%）、III期799例（38.7%）。早期乳腺癌研究不纳入IV期。","source":"幻灯第12页","options":["II期 49.0%","I期 12.3%","III期 38.7%","IV期 约5%"],"answer":"ABC"},{"id":66,"topic":"研究设计","type":"single","stem":"lidERA中，淋巴结阴性（pN0）患者约占：","explain":"pN0 21.6% vs 21.2%；pN1约46%；pN2–3约32–33%。","source":"幻灯第12、24页","options":["约46%","约21%","约5%","约33%"],"answer":"B"},{"id":67,"topic":"研究设计","type":"blank","stem":"lidERA本次分析的数据截止日期为____年8月8日。","explain":"数据截止日期：2025年8月8日。","source":"幻灯第12页","blanks":[["2025"]]},{"id":68,"topic":"研究设计","type":"single","stem":"按lidERA方案，中危患者的入组比例控制在：","explain":"lidERA protocol：No more than approximately 20% of medium-risk N0；approximately 10% of medium-risk N1 participants。","source":"幻灯第12页（lidERA研究中高危定义）","options":["中危N0约50%","中危N0不超过约20%，中危N1约10%","中危N1不超过约50%","不入组中危患者"],"answer":"B"},{"id":69,"topic":"研究设计","type":"multi","stem":"lidERA方案中被定义为「高危」的是（多选）：","explain":"高危：Any pT and pN2、Any pT and pN3、pT4 and any pN，以及pN1伴至少一项高危特征。E不符合入组条件。","source":"幻灯第12页（lidERA研究中高危定义）","options":["任意pT且pN2","pT4且任意pN","任意pT且pN3","pN1伴至少一项高危特征（3级、Ki67≥20%、肿瘤>5cm或基因组高分）","pN0且肿瘤≤1厘米、1级"],"answer":"ABCD"},{"id":70,"topic":"研究设计","type":"single","stem":"下列哪类患者在lidERA中属于「中危」？","explain":"中危：pN0且原发肿瘤>1cm伴至少一项高危特征；或pN1且全部为低风险特征（1–2级、Ki67<20%、≤5cm、基因组低分）。B、C、D都属高危。","source":"幻灯第12页（lidERA研究中高危定义）","options":["pT4N1","任意pT且pN2","pN0、原发肿瘤>1厘米且伴至少一项高危特征（3级、Ki67≥20%或基因组高分）","pN1伴组织学3级"],"answer":"C"},{"id":71,"topic":"研究设计","type":"single","stem":"与NATALEE、monarchE、DAWNA-A相比，lidERA研究人群的特点是：","explain":"第13页结论：lidERA研究覆盖更广泛的I–III期患者人群。","source":"幻灯第13页","options":["只纳入淋巴结阳性患者","覆盖更广泛的I–III期患者人群","只纳入III期患者","只纳入绝经后患者"],"answer":"B"},{"id":72,"topic":"研究设计","type":"single","stem":"四项辅助研究中，哪项纳入了「T1N0M0、肿瘤>1cm且至少一项高危特征」的IA期患者？","explain":"第13页对照表IA期（T1N0M0）一行：只有lidERA纳入（肿瘤>1cm且至少一项高危特征），其余三项均为X。","source":"幻灯第13页","options":["monarchE","仅lidERA","DAWNA-A","NATALEE"],"answer":"B"},{"id":73,"topic":"研究设计","type":"multi","stem":"T4N0M0（IIIB期）患者被哪些研究纳入（多选）？","explain":"第13页对照表T4N0M0一行：lidERA ✓、NATALEE ✓、monarchE X、DAWNA-A X。","source":"幻灯第13页","options":["NATALEE","monarchE","DAWNA-A","lidERA"],"answer":"AD"},{"id":74,"topic":"研究设计","type":"single","stem":"lidERA为什么把部分I期患者纳入研究？","explain":"第13页备注：解剖学分期较早，不代表生物学复发风险一定低。两名T1N0M0（1.5 cm）患者，G3、Ki-67 35%的那位生物学风险可能更高。","source":"幻灯第13页备注","options":["I期患者复发风险普遍最高","I期患者不需要内分泌治疗","肿瘤小不代表生物学行为温和，例如T1N0、G3、Ki-67高的患者生物学复发风险可能更高","只是为了扩大样本量"],"answer":"C"},{"id":75,"topic":"研究设计","type":"single","stem":"lidERA研究想从另一个方向回答的问题是：","explain":"第13页备注：lidERA的研究意义，是从另一个方向回答问题——能否不通过增加CDK4/6抑制剂，而是升级内分泌治疗药物本身来进一步改善疗效。","source":"幻灯第13页备注","options":["能否用化疗替代内分泌治疗","能否不增加CDK4/6抑制剂，而是升级内分泌治疗药物本身来进一步改善疗效","能否把内分泌治疗缩短到2年","能否停用辅助内分泌治疗"],"answer":"B"},{"id":76,"topic":"研究设计","type":"single","stem":"幻灯中阿贝西利（monarchE）在中国的辅助治疗适应症描述是：","explain":"第13页「辅助治疗适应症描述（中国）」：瑞波西利（NATALEE）为与AI联合用于高复发风险早期乳腺癌；阿贝西利（monarchE）为联合他莫昔芬或AI用于淋巴结阳性、高复发风险早期乳腺癌成人患者。","source":"幻灯第13页","options":["单药用于I期乳腺癌","在中国尚无辅助适应症","联合内分泌治疗（他莫昔芬或AI）用于HR+/HER2-、淋巴结阳性、高复发风险的早期乳腺癌成人患者","与AI联合用于HR+/HER2-高复发风险的早期乳腺癌患者"],"answer":"C"},{"id":77,"topic":"疗效数据","type":"blank","stem":"lidERA中，吉雷司群 vs SOC ET的IDFS HR=____，浸润性疾病复发或死亡风险降低____%。","explain":"第14页：HR=0.70，浸润性疾病复发或死亡风险降低30%。","source":"幻灯第14页","blanks":[["0.70","0.7"],["30"]]},{"id":78,"topic":"疗效数据","type":"blank","stem":"lidERA 3年IDFS率：吉雷司群组____% vs SOC ET组____%。","explain":"IDFS曲线36个月：92.4% vs 89.6%，绝对差2.8%。","source":"幻灯第14、24页","blanks":[["92.4"],["89.6"]]},{"id":79,"topic":"疗效数据","type":"single","stem":"lidERA 3年IDFS率的绝对获益是：","explain":"92.4%−89.6%=2.8%。3.1%、5.4%分别是第24页NATALEE、monarchE的数据，1.1%是OS的36个月差值。","source":"幻灯第14、24、26页","options":["5.4%","2.8%","3.1%","1.1%"],"answer":"B"},{"id":80,"topic":"疗效数据","type":"single","stem":"lidERA IDFS分析时的中位随访时间是：","explain":"第14页：vs SOC ET，中位随访32.3个月（第15页绝经状态亚组分析为32.4个月）。","source":"幻灯第14页","options":["42个月","24个月","32.3个月","60个月"],"answer":"C"},{"id":81,"topic":"疗效数据","type":"single","stem":"lidERA的IDFS曲线何时开始分离？","explain":"第14页：曲线6个月即开始分离并持续放大。","source":"幻灯第14页","options":["6个月即开始分离，并持续放大","两条曲线始终交叉","36个月后才开始分离","24个月后才开始分离"],"answer":"A"},{"id":82,"topic":"疗效数据","type":"single","stem":"幻灯把lidERA与monarchE、NATALEE的数据放在一起展示时，特别提示了什么？","explain":"第14、18页都标注：数据来自不同研究，解读需谨慎。","source":"幻灯第14、18页","options":["可以直接比较三者的HR","lidERA优于两项研究","数据来自不同研究，解读需谨慎","三项研究是头对头比较"],"answer":"C"},{"id":83,"topic":"疗效数据","type":"blank","stem":"IDFS亚组：绝经前患者HR为____，绝经后患者HR为____。","explain":"第15页：绝经前HR 0.65（0.44–0.95），绝经后HR 0.74（0.57–0.96），绝经前相对风险降幅更大。（第16页森林图中绝经后为0.73。）","source":"幻灯第15页","blanks":[["0.65"],["0.74"]]},{"id":84,"topic":"疗效数据","type":"single","stem":"绝经前 vs 绝经后人群，吉雷司群较SOC ET将浸润性疾病复发风险分别降低：","explain":"第15页：35% vs 26%。42% vs 24%是DRFI（远处转移）的数据。","source":"幻灯第15页","options":["26% vs 35%","30% vs 30%","42% vs 24%","35% vs 26%"],"answer":"D"},{"id":85,"topic":"疗效数据","type":"single","stem":"绝经前亚组的3年IDFS率为：","explain":"B是绝经后亚组，C是全人群，D是绝经前亚组的3年DRFI。","source":"幻灯第15页","options":["95.5% vs 92.6%","94.0% vs 91.5%","92.4% vs 89.6%","91.3% vs 88.3%"],"answer":"B"},{"id":86,"topic":"疗效数据","type":"single","stem":"绝经后亚组IDFS事件数（吉雷司群 vs SOC ET）为：","explain":"B是绝经前IDFS事件；C、D分别是绝经后、绝经前的DRFI事件。","source":"幻灯第15页","options":["69例（5.7%）vs 90例（7.3%）","96例（7.9%）vs 129例（10.4%）","44例（5.2%）vs 66例（7.9%）","33例（3.9%）vs 55例（6.6%）"],"answer":"B"},{"id":87,"topic":"疗效数据","type":"multi","stem":"关于IDFS亚组分析森林图，下列HR数值正确的是（多选）：","explain":"中风险为0.74（0.42–1.31），不是0.40。","source":"幻灯第16页","options":["亚太地区 0.70","高风险 0.69","II期 0.58","全人群 0.70（0.57–0.87）","中风险 0.40"],"answer":"ABCD"},{"id":88,"topic":"疗效数据","type":"single","stem":"IDFS亚组森林图的总体结论是：","explain":"第16页标题：不同亚组均显示出有利于吉雷司群的IDFS改善趋势。","source":"幻灯第16页","options":["不同亚组均显示出有利于吉雷司群的IDFS改善趋势","仅绝经后患者获益","仅高危患者获益","亚太地区没有获益趋势"],"answer":"A"},{"id":89,"topic":"疗效数据","type":"single","stem":"年龄亚组中，IDFS HR最低的是哪一组？","explain":"年龄亚组：≤45岁0.81、>45至≤55岁0.54、>55至≤65岁0.77、>65岁0.82。","source":"幻灯第16页","options":[">65岁（HR 0.82）","≤45岁（HR 0.81）",">55至≤65岁（HR 0.77）",">45至≤55岁（HR 0.54）"],"answer":"D"},{"id":90,"topic":"疗效数据","type":"single","stem":"亚太地区亚组的IDFS HR为：","explain":"B是拉丁美洲/非洲/东欧，C是>45至≤55岁，D是I期。","source":"幻灯第16页","options":["0.70（0.44–1.12）","0.54（0.36–0.80）","0.89（0.42–1.90）","0.68（0.51–0.92）"],"answer":"A"},{"id":91,"topic":"疗效数据","type":"single","stem":"按手术时AJCC分期，IDFS HR最低的是：","explain":"I期0.89、II期0.58、III期0.74。","source":"幻灯第16、24页","options":["III期（HR 0.74）","I期（HR 0.89）","II期（HR 0.58）","各期都是0.70"],"answer":"C"},{"id":92,"topic":"疗效数据","type":"blank","stem":"DRFI：吉雷司群 vs SOC ET，HR=____，转移性疾病风险降低____%。","explain":"第18页：HR=0.69，吉雷司群vs SOC ET降低转移性疾病风险31%。","source":"幻灯第18页","blanks":[["0.69"],["31"]]},{"id":93,"topic":"疗效数据","type":"blank","stem":"lidERA 3年DRFI率：吉雷司群组____% vs SOC ET组____%。","explain":"DRFI曲线36个月：94.4% vs 92.1%，绝对差2.3%。","source":"幻灯第18页","blanks":[["94.4"],["92.1"]]},{"id":94,"topic":"疗效数据","type":"single","stem":"lidERA 3年DRFI的绝对差值是：","explain":"94.4%−92.1%=2.3%。2.8%是3年IDFS的绝对获益。","source":"幻灯第18页","options":["2.3%","5.4%","2.8%","1.1%"],"answer":"A"},{"id":95,"topic":"疗效数据","type":"single","stem":"第18页脚注说明lidERA的DRFI与monarchE的DRFS、NATALEE的DDFS事件类型略有差异。下列关于DRFS、DDFS的说法正确的是：","explain":"第18页脚注：monarchE的DRFS事件类型包括远处复发、任何原因导致的死亡；NATALEE的DDFS包括远处复发、任何原因导致的死亡、第二原发性非乳腺浸润性癌；lidERA的DRFI主要事件为远处复发。所以三项研究的3年数据放在一起时要说明口径不同。","source":"幻灯第18页脚注","options":["NATALEE的DDFS只统计远处复发，不计死亡","monarchE的DRFS不计入任何原因导致的死亡","monarchE的DRFS、NATALEE的DDFS都把任何原因导致的死亡计为事件，DDFS还包括第二原发性非乳腺浸润性癌","三者事件定义完全相同"],"answer":"C"},{"id":96,"topic":"疗效数据","type":"single","stem":"为什么DRFI被认为能更好地预测长期OS？","explain":"第19页：DRFI剔除了非BC致死、对侧乳腺癌事件等局部事件的噪声，反映对于微转移灶的清扫效力，有效预测长期OS。","source":"幻灯第19页","options":["它的随访时间更短","它只统计死亡事件","它剔除了非乳腺癌致死、对侧乳腺癌事件等局部事件的噪声，反映对微转移灶的清扫效力","它包括了所有原位癌事件"],"answer":"C"},{"id":97,"topic":"疗效数据","type":"blank","stem":"DRFI亚组：绝经前患者HR为____，绝经后患者HR为____。","explain":"第19页：绝经前HR 0.58（0.38–0.90），绝经后HR 0.76（0.56–1.04）。","source":"幻灯第19页","blanks":[["0.58"],["0.76"]]},{"id":98,"topic":"疗效数据","type":"single","stem":"绝经前 vs 绝经后，吉雷司群较SOC ET将远处转移风险分别降低：","explain":"第19页：远处转移风险降低42% vs 24%。35% vs 26%是IDFS。","source":"幻灯第19页","options":["24% vs 42%","42% vs 24%","31% vs 31%","35% vs 26%"],"answer":"B"},{"id":99,"topic":"疗效数据","type":"single","stem":"绝经前亚组的3年DRFI无事件率为：","explain":"B是绝经后亚组DRFI，C是全人群DRFI，D是绝经前亚组IDFS。","source":"幻灯第19页","options":["94.0% vs 91.5%","94.4% vs 92.1%","93.6% vs 91.6%","95.5% vs 92.6%"],"answer":"D"},{"id":100,"topic":"疗效数据","type":"blank","stem":"lidERA首次OS中期分析：HR=____。","explain":"第20页：首次OS中期分析HR=0.79，OS获益趋势与IDFS/DRFI一致。","source":"幻灯第20页","blanks":[["0.79"]]},{"id":101,"topic":"疗效数据","type":"single","stem":"首次OS中期分析中，36个月OS率为：","explain":"OS曲线：12个月99.5% vs 99.4%，24个月98.2% vs 97.5%，36个月97.0% vs 95.9%。D是3年IDFS率。","source":"幻灯第20页","options":["99.5% vs 99.4%","97.0% vs 95.9%（Δ1.1%）","98.2% vs 97.5%","92.4% vs 89.6%"],"answer":"B"},{"id":102,"topic":"疗效数据","type":"single","stem":"对lidERA首次OS中期分析的正确表述是：","explain":"第20页：首次OS中期分析，OS获益趋势与IDFS/DRFI一致；随事件累积有望最终获得总生存阳性，研究将继续随访。","source":"幻灯第20页","options":["尚未进行任何OS分析","OS劣于SOC ET","OS获益趋势与IDFS/DRFI一致，随事件累积有望最终获得总生存阳性，研究将继续随访","OS已取得统计学显著获益，研究已结束"],"answer":"C"},{"id":103,"topic":"安全耐受","type":"single","stem":"幻灯对吉雷司群安全性特征的概括是：","explain":"第21页标题：吉雷司群AE谱简单，无特殊AE，安全性特征高度可预测、易管理。","source":"幻灯第21页","options":["血液学毒性突出","有多种特殊AE，需要密切监测","安全性与化疗相当","AE谱简单，无特殊AE，安全性特征高度可预测、易管理"],"answer":"D"},{"id":104,"topic":"安全耐受","type":"single","stem":"lidERA中最常见的治疗期间不良事件（TEAE）是：","explain":"常见TEAE（≥7.5%）排在第一位的是关节痛，其后是潮热、头痛、疲劳、失眠、恶心等。","source":"幻灯第21页","options":["腹泻","恶心","关节痛","心动过缓"],"answer":"C"},{"id":105,"topic":"安全耐受","type":"blank","stem":"因不良事件导致治疗终止（停药率）：吉雷司群____% vs SOC ET____%。","explain":"第22页：导致治疗终止AEs 110例（5.3%）vs 171例（8.2%）。","source":"幻灯第22页","blanks":[["5.3"],["8.2"]]},{"id":106,"topic":"安全耐受","type":"single","stem":"因肌肉骨骼系统疾病导致终止治疗的比例（吉雷司群 vs SOC ET）为：","explain":"肌肉骨骼系统疾病38例（1.8%）vs 92例（4.4%）。C是关节痛，D是总停药率。","source":"幻灯第21页","options":["4.4% vs 1.8%","5.3% vs 8.2%","1.6% vs 3.7%","1.8% vs 4.4%"],"answer":"D"},{"id":107,"topic":"安全耐受","type":"single","stem":"因关节痛导致终止治疗的比例（吉雷司群 vs SOC ET）为：","explain":"关节痛32例（1.6%）vs 76例（3.7%）。C是潮热导致的停药。","source":"幻灯第21页","options":["<0.1% vs 0.8%","3.7% vs 1.6%","1.6% vs 3.7%","1.8% vs 4.4%"],"answer":"C"},{"id":108,"topic":"安全耐受","type":"single","stem":"关于心动过缓（按医学概念统计），吉雷司群组的特点是：","explain":"心动过缓：吉雷司群组1级217例（10.5%）、2级15例（0.7%）；SOC ET组1级64例（3.1%）、2级2例（<0.1%）。","source":"幻灯第21页","options":["以1级为主：1级10.5%，2级0.7%，表中未见3–4级","3–4级发生率超过5%","未观察到心动过缓","与SOC ET组完全相同"],"answer":"A"},{"id":109,"topic":"安全耐受","type":"single","stem":"关于2级心动过缓患者的转归，幻灯脚注写的是：","explain":"第21页脚注：2级事件发生于17例患者中；13例缓解，4例患者终止治疗后事件缓解。注意表中吉雷司群组2级为15例、SOC ET组2例，脚注的17例应为两组合计。","source":"幻灯第21页脚注","options":["所有患者均需安装起搏器","所有患者均未缓解","2级事件发生于17例患者中，13例缓解，4例在终止治疗后缓解","仅1例发生2级事件"],"answer":"C"},{"id":110,"topic":"安全耐受","type":"multi","stem":"关于lidERA安全性汇总（吉雷司群 vs SOC ET），正确的是（多选）：","explain":"D写反了：导致治疗终止的AE为吉雷司群5.3% vs SOC ET 8.2%。","source":"幻灯第22页","options":["导致治疗终止的AE 8.2% vs 5.3%","平均剂量强度98.77% vs 98.68%","致死性AE 0.3% vs 0.8%","中位治疗时长31.64 vs 30.88个月"],"answer":"BCD"},{"id":111,"topic":"安全耐受","type":"single","stem":"导致剂量中断的AE发生率（吉雷司群 vs SOC ET）为：","explain":"导致剂量中断AEs：261例（12.7%）vs 136例（6.6%）。C是导致治疗终止，D是3–4级AE。","source":"幻灯第22页","options":["19.8% vs 17.9%","12.7% vs 6.6%","6.6% vs 12.7%","5.3% vs 8.2%"],"answer":"B"},{"id":112,"topic":"安全耐受","type":"single","stem":"3–4级AE发生率（吉雷司群 vs SOC ET）为：","explain":"B是严重AE，C是TRAEs，D是所有分级AE。","source":"幻灯第22页","options":["94.9% vs 94.4%","19.8% vs 17.9%","10.8% vs 10.1%","73.3% vs 72.2%"],"answer":"B"},{"id":113,"topic":"安全耐受","type":"single","stem":"幻灯为什么强调吉雷司群停药率低？","explain":"第22页：吉雷司群停药率仅5.3%，低于SOC ET（8.2%），守护长程治疗依从性；患者中止治疗的可能性较低，这与不良预后呈负相关。","source":"幻灯第22页","options":["停药率低说明疗效差","停药率低意味着不良事件更多","停药率与预后无关","患者中止治疗的可能性较低，这与不良预后呈负相关，有助于守护长程治疗依从性"],"answer":"D"},{"id":114,"topic":"安全耐受","type":"multi","stem":"lidERA的患者报告结局（PRO）评估使用了哪些工具（多选）？","explain":"PRO评估框架：EORTC QLQ-C30（功能与健康相关生活质量）、PRO-CTCAE（关节痛、潮热、疲劳等症状体验）、FACT-G GP5（总体副作用困扰）。Oncotype DX是基因检测。","source":"幻灯第23页","options":["PRO-CTCAE","FACT-G GP5","EORTC QLQ-C30","Oncotype DX"],"answer":"ABC"},{"id":115,"topic":"安全耐受","type":"blank","stem":"超过3年治疗过程中，>____%的吉雷司群患者报告对治疗相关副作用「零困扰」；约____%的患者报告「一点点或更少困扰」。","explain":"第23页：>50%「零困扰」，约80%「一点点或更少困扰」。","source":"幻灯第23页","blanks":[["50"],["80"]]},{"id":116,"topic":"安全耐受","type":"single","stem":"关节痛PRO结果：与AI相比，吉雷司群患者：","explain":"第23页：与AI相比，吉雷司群治疗患者在前15个周期内更常报告「从未出现任何关节痛」，C6时绝对差约6%，OR 1.44（95% CI 1.20–1.73）。","source":"幻灯第23页","options":["两组完全没有差异","关节痛更多","C6时绝对差约20%","在前15个周期内更常报告「从未出现任何关节痛」，C6时绝对差约6%，OR 1.44（95% CI 1.20–1.73）"],"answer":"D"},{"id":117,"topic":"安全耐受","type":"single","stem":"关于PRO中的潮热、疲劳和生活质量，幻灯的结论是：","explain":"第23页：HRQoL整体稳定，潮热与疲劳总体与SOC ET相当。","source":"幻灯第23页","options":["HRQoL整体稳定，潮热与疲劳总体与SOC ET相当","潮热显著多于SOC ET","没有评估生活质量","疲劳显著少于SOC ET"],"answer":"A"},{"id":118,"topic":"安全耐受","type":"single","stem":"为什么关节痛的PRO差异值得关注？","explain":"第23页：关节痛是导致早期停药的重要原因之一；吉雷司群较AI报告更少关节痛。","source":"幻灯第23页","options":["关节痛越多疗效越好","关节痛与治疗依从性无关","关节痛只见于吉雷司群","关节痛是导致早期停药的重要原因之一"],"answer":"D"},{"id":119,"topic":"对比定位","type":"single","stem":"lidERA、NATALEE、monarchE三项研究的总样本量分别为：","explain":"第24页：lidERA 4170例、NATALEE 5101例、monarchE 5637例。","source":"幻灯第24页","options":["4170、5101、5637例","4170、2084、2086例","5637、5101、4170例","5101、4170、5637例"],"answer":"A"},{"id":120,"topic":"对比定位","type":"single","stem":"三项研究中，纳入I期患者比例最高的是：","explain":"解剖学分期：lidERA I期12%；NATALEE I期0.4%；monarchE I期0.1%。","source":"幻灯第24页","options":["NATALEE（0.4%）","三者相同","monarchE（0.1%）","lidERA（约12%）"],"answer":"D"},{"id":121,"topic":"对比定位","type":"multi","stem":"关于三项研究的试验组方案，正确的是（多选）：","explain":"第24页：monarchE为阿贝西利2年 + 标准内分泌治疗（ET）。","source":"幻灯第24页","options":["NATALEE：瑞波西利3年 + NSAI≥5年","lidERA：吉雷司群持续至少5年","monarchE：阿贝西利3年 + NSAI≥5年","monarchE：阿贝西利2年 + 标准内分泌治疗"],"answer":"ABD"},{"id":122,"topic":"对比定位","type":"single","stem":"关于卵巢功能抑制（OFS）的使用，正确的是：","explain":"第24页：lidERA绝经前患者在接受AI或Giredestrant时必须联合OFS；NATALEE所有男性和绝经前女性均必须接受OFS；monarchE根据标准实践使用，48%患者接受了OFS。","source":"幻灯第24页","options":["lidERA不使用OFS","monarchE中所有绝经前患者都必须联合OFS","NATALEE不允许使用OFS","lidERA中绝经前患者在接受AI或吉雷司群时必须联合OFS"],"answer":"D"},{"id":123,"topic":"对比定位","type":"single","stem":"三项研究的3年IDFS HR分别为（数据来自不同研究，解读需谨慎）：","explain":"第24页：lidERA HR 0.70（92.4% vs 89.6%，Δ2.8%）；NATALEE HR 0.75（90.7% vs 87.6%，Δ3.1%）；monarchE HR 0.70（88.8% vs 83.4%，Δ5.4%）。","source":"幻灯第24页","options":["lidERA 0.79、NATALEE 0.75、monarchE 0.70","lidERA 0.69、NATALEE 0.75、monarchE 0.70","lidERA 0.70、NATALEE 0.75、monarchE 0.70","lidERA 0.70、NATALEE 0.70、monarchE 0.75"],"answer":"C"},{"id":124,"topic":"对比定位","type":"single","stem":"lidERA中II期人群的IDFS HR为：","explain":"B是III期，C是I期，D是全人群。","source":"幻灯第16、24页","options":["0.89（0.42–1.90）","0.74（0.56–0.98）","0.70（0.57–0.87）","0.58（0.39–0.85）"],"answer":"D"},{"id":125,"topic":"对比定位","type":"single","stem":"吉雷司群单药 vs CDK4/6抑制剂联合方案的间接治疗比较（ITC，Brufsky A, SABCS 2026壁报P3-13-15）采用的方法是：","explain":"第25页方法要点：系统文献综述 + 贝叶斯网络Meta分析（固定/随机效应），呈现固定效应结果。","source":"幻灯第25页","options":["真实世界回顾性研究","系统文献综述 + 贝叶斯网络Meta分析，呈现固定效应结果","单臂研究","头对头随机对照试验"],"answer":"B"},{"id":126,"topic":"对比定位","type":"single","stem":"这项ITC的证据网络由几项III期RCT构成？","explain":"3项III期RCT（lidERA、monarchE、NATALEE）构成连通证据网络，共同对照组为标准内分泌治疗。","source":"幻灯第25页","options":["5项","3项","2项","10项"],"answer":"B"},{"id":127,"topic":"对比定位","type":"single","stem":"ITC中，吉雷司群单药 vs 阿贝西利/瑞波西利联合ET的疗效结论是：","explain":"核心解读：吉雷司群单药IDFS、OS与阿贝西利/瑞波西利联合ET相当（95% CrI均跨1）。","source":"幻灯第25页","options":["IDFS、OS相当（95% CrI均跨1）","吉雷司群显著更优","吉雷司群显著更差","无法比较"],"answer":"A"},{"id":128,"topic":"对比定位","type":"blank","stem":"ITC中，IDFS比较：吉雷司群 vs 阿贝西利+ET的HR为____，vs 瑞波西利+ET的HR为____。","explain":"IDFS vs阿贝西利 1.01（0.79–1.27），vs瑞波西利 1.02（0.79–1.31）；OS分别为0.95（0.65–1.38）、0.99（0.65–1.49）。","source":"幻灯第25页","blanks":[["1.01"],["1.02"]]},{"id":129,"topic":"对比定位","type":"single","stem":"ITC中安全性比较的结论是：","explain":"核心解读：5项总体安全性指标均显著更优（95% CrI上限均<1）。","source":"幻灯第25页","options":["5项总体安全性指标均显著更优（95% CrI上限均<1）","安全性更差","没有比较安全性","安全性相当"],"answer":"A"},{"id":130,"topic":"对比定位","type":"multi","stem":"ITC纳入比较的总体安全性指标包括（多选）：","explain":"5项安全性指标：全部AE、≥3级AE、严重AE、导致死亡的AE、导致停药的AE。IDFS是疗效终点。","source":"幻灯第25页","options":["严重AE","3年IDFS率","≥3级AE","导致停药的AE","全部AE"],"answer":"ACDE"},{"id":131,"topic":"对比定位","type":"single","stem":"第25页ITC安全性解读中，点名「差异尤为明显」的两项指标是：","explain":"第25页解读：导致停药的AE（OR 0.03 / 0.14）与≥3级AE（OR 0.22 / 0.15）差异尤为明显。其余三项：全部AE 0.14 / 0.16，严重AE 0.60 / 0.76，导致死亡的AE 0.26 / 0.15（前为vs阿贝西利+ET，后为vs瑞波西利+ET）。","source":"幻灯第25页","options":["全部AE与导致死亡的AE","导致死亡的AE与严重AE","导致停药的AE与≥3级AE","严重AE与全部AE"],"answer":"C"},{"id":132,"topic":"对比定位","type":"blank","stem":"ITC中，导致停药的AE：吉雷司群 vs 阿贝西利+ET的OR为____。","explain":"导致停药的AE：vs阿贝西利+ET OR 0.03（0.02–0.05），vs瑞波西利+ET OR 0.14（0.10–0.19）。OR<1表示吉雷司群风险更低。","source":"幻灯第25页","blanks":[["0.03"]]},{"id":133,"topic":"对比定位","type":"single","stem":"对这项ITC结果的正确理解是：","explain":"第25页注：间接治疗比较，非头对头比较。疗效结论是相当，不是更优。","source":"幻灯第25页","options":["它是头对头比较","它证明吉雷司群疗效显著优于CDK4/6抑制剂联合方案","它可以替代随机对照试验","它是间接治疗比较，不是头对头比较"],"answer":"D"},{"id":134,"topic":"对比定位","type":"multi","stem":"ITC做了哪些敏感性分析（多选）？","explain":"敏感性分析：①仅lidERA高危亚组；②校正基线ET（他莫昔芬 vs AI）的IDFS ML-NMR，两项结果一致。","source":"幻灯第25页","options":["排除所有绝经前患者","仅纳入lidERA高危亚组","校正基线ET（他莫昔芬 vs AI）的IDFS ML-NMR","仅纳入亚太人群"],"answer":"BC"},{"id":135,"topic":"对比定位","type":"single","stem":"ITC的共同对照组是：","explain":"第25页：共同对照组为标准内分泌治疗（ET）。","source":"幻灯第25页","options":["化疗","标准内分泌治疗（ET）","安慰剂","氟维司群"],"answer":"B"},{"id":136,"topic":"对比定位","type":"single","stem":"根据ITC的核心解读，口服吉雷司群单药有望成为lidERA全人群辅助治疗中的：","explain":"第25页：口服吉雷司群单药有望成为lidERA全人群辅助治疗中「疗效不打折、耐受性更好」的新选择；口服单药，无需联合CDK4/6i。","source":"幻灯第25页","options":["化疗的替代方案","必须联合CDK4/6抑制剂的方案","仅限二线使用的方案","「疗效不打折、耐受性更好」的新选择"],"answer":"D"},{"id":137,"topic":"对比定位","type":"single","stem":"早期部分总结认为，创新机制与疗效安全性数据支持吉雷司群作为辅助内分泌治疗新基石，推动患者实现：","explain":"第26页：支持吉雷司群作为辅助内分泌治疗新基石，推动患者实现「高质量治愈」目标。","source":"幻灯第26页","options":["延长无进展生存期","缩短治疗时长到2年","替代手术治疗","「高质量治愈」目标"],"answer":"D"},{"id":138,"topic":"对比定位","type":"multi","stem":"早期部分总结中，「显著生存获益」与「整体安全性良好」包括（多选）：","explain":"第26页：显著改善IDFS（HR=0.70），3年IDFS率绝对获益+2.8%，OS已呈现积极趋势；停药率5.3% vs 8.2%。OS目前只是趋势，还不是统计学显著。","source":"幻灯第26页","options":["IDFS HR=0.70","OS已取得统计学显著获益","3年IDFS率绝对获益+2.8%","OS已呈现积极趋势","停药率低于标准内分泌治疗（5.3% vs 8.2%）"],"answer":"ACDE"}],"kms":[{"slide":"第4–5页","title":"机制总览：二十年破局","official":false,"items":["说出「辅助内分泌治疗，ET骨架20年未有突破」","说出吉雷司群是下一代口服SERD（oSERD），完全ER拮抗","完整说出三重机制：完全拮抗、强力固定、深度降解","说明上游强效抑制ER的作用：阻断源头信号、减少基因转录、减弱CDK4/6通路激活、抑制细胞增殖"]},{"slide":"第6页","title":"完全拮抗","official":true,"items":["准确表达「78%的患者ER结合率>90%」","清晰对比氟维司群「仅56%的患者ER结合率>75%，对突变型ER亲和力下降至2.5%」","说出吉雷司群IC50为0.05 nM，在口服SERD中最低","准确表达「吉雷司群的ER拮抗能力60倍于依仑司群（0.05 vs 3.0）」"]},{"slide":"第7页","title":"强力固定","official":true,"items":["准确表达「吉雷司群降低ER受体在细胞核内的移动能力，将其固定，阻断下一步的转录启动」","准确表达「固定发生在ER受体被降解清除之前」","说明吉雷司群对野生型、单突变型、双突变型ESR1受体均有强力固定能力"]},{"slide":"第8页","title":"深度降解","official":true,"items":["解释DC50的含义（ER受体减少一半所需浓度，数值越小越强），说出吉雷司群DC50为0.06 nM","准确表达「降解能力是氟维司群和卡米司群的7倍（0.06 vs 0.44 nM）」","准确表达「清除半衰期缩短至1.8小时 vs 氟维司群2.2小时」","完整说出12字机制「完全拮抗、强力固定、深度降解」，并用一句话说明每一步的作用"]},{"slide":"第10页","title":"上市规划","official":false,"items":["说出中国仅比美国获批晚6个月：2027年上半年获批、2028年国谈执行","说清中国目前仅计划注册上市lidERA（中国未加入evERA全球三期注册研究）","区分lidERA（早期辅助、I–III期中高复发风险、单药5年 vs ET）与evERA（晚期二线、ESR1突变、联合依维莫司）","说出「lidERA是25年来首个颠覆性的ET方案，HR=0.7」"]},{"slide":"第11–13页","title":"lidERA研究设计与人群","official":false,"items":["全球、随机、开放标签、多中心III期，N=4170，1:1随机","吉雷司群30 mg口服每日一次 vs SOC ET，至少5年治疗","主要终点IDFS；关键次要终点含DFS、DRFI、OS等","覆盖更广泛的I–III期人群，包括具有高危生物学特征的部分I期患者","研究意义：不加CDK4/6抑制剂，而是升级内分泌治疗药物本身"]},{"slide":"第14页","title":"IDFS主要终点","official":false,"items":["IDFS HR=0.70，浸润性疾病复发或死亡风险降低30%","3年IDFS率92.4% vs 89.6%，绝对获益2.8%","曲线6个月即开始分离并持续放大；中位随访32.3个月","与monarchE、NATALEE同框时说明「数据来自不同研究，解读需谨慎」"]},{"slide":"第15–16页","title":"IDFS亚组","official":false,"items":["绝经前HR 0.65、绝经后HR 0.74，风险分别降低35%和26%","不同亚组（年龄、地区、分期、风险、既往化疗）均显示有利于吉雷司群的改善趋势"]},{"slide":"第18–19页","title":"DRFI远处复发","official":false,"items":["DRFI HR=0.69，转移性疾病风险降低31%；3年DRFI率94.4% vs 92.1%","绝经前HR 0.58、绝经后HR 0.76，远处转移风险分别降低42%和24%","说明DRFI的意义：剔除局部事件噪声，反映对微转移灶的清扫效力，可更好预测长期OS"]},{"slide":"第20页","title":"OS首次中期分析","official":false,"items":["首次OS中期分析HR=0.79，36个月OS率97.0% vs 95.9%","OS获益趋势与IDFS/DRFI一致，研究将继续随访"]},{"slide":"第21–22页","title":"安全性","official":false,"items":["AE谱简单、无特殊AE，安全性高度可预测、易管理","停药率5.3% vs SOC ET 8.2%，守护长程治疗依从性","因关节痛停药1.6% vs 3.7%；心动过缓以1级为主"]},{"slide":"第23页","title":"患者报告结局（PRO）","official":false,"items":["超过3年，>50%患者报告副作用「零困扰」，约80%「一点点或更少困扰」","较AI报告更少关节痛（C6绝对差约6%，OR 1.44）","HRQoL整体稳定，潮热与疲劳总体与SOC ET相当"]},{"slide":"第24–25页","title":"与CDK4/6抑制剂方案对比","official":false,"items":["说出三项研究人群差异：lidERA纳入更多早期（I期约12%）患者","ITC：吉雷司群单药IDFS、OS与阿贝西利/瑞波西利联合ET相当（95% CrI跨1）","ITC：5项总体安全性指标均显著更优","强调是间接比较、非头对头；结论是「疗效不打折、耐受性更好」"]},{"slide":"第26页","title":"早期部分总结","official":false,"items":["机制革新：完全拮抗、强力固定、深度降解","显著生存获益：IDFS HR=0.70，3年绝对获益+2.8%，OS呈积极趋势","整体安全性良好：停药率5.3% vs 8.2%","治疗新标准：辅助内分泌治疗新基石，推动「高质量治愈」"]}],"quickref":[{"k":"三重机制","v":"完全拮抗、强力固定、深度降解","src":"第5、8页"},{"k":"ER结合率","v":"吉雷司群：78%患者ER结合率>90%（无论ESR1突变与否）；氟维司群：仅56%患者>75%，对突变型ER亲和力降至2.5%","src":"第6页"},{"k":"IC50（拮抗）","v":"吉雷司群0.05 nM，口服SERD中最低；依仑司群3.0 nM，相差60倍","src":"第6页"},{"k":"DC50（降解）","v":"吉雷司群0.06 nM vs 氟维司群0.44 nM，7倍于氟维司群和卡米司群","src":"第8页"},{"k":"ER清除半衰期","v":"1.8小时 vs 氟维司群2.2小时","src":"第8页"},{"k":"上市规划","v":"中国比美国晚6个月；2027H1获批，2028国谈执行；中国仅计划注册lidERA","src":"第10页"},{"k":"lidERA设计","v":"全球随机开放III期，N=4170，1:1；吉雷司群30 mg QD vs SOC ET，至少5年；主要终点IDFS","src":"第11页"},{"k":"基线","v":"中位年龄54岁；高危约70%；绝经前约41%；亚太26.1%；I/II/III期约12%/49%/39%","src":"第12、24页"},{"k":"IDFS","v":"HR 0.70，风险降低30%；3年92.4% vs 89.6%（Δ2.8%）；中位随访32.3个月","src":"第14页"},{"k":"IDFS绝经亚组","v":"绝经前HR 0.65（降35%），绝经后HR 0.74（降26%）","src":"第15页"},{"k":"DRFI","v":"HR 0.69，风险降低31%；3年94.4% vs 92.1%（Δ2.3%）；绝经前0.58，绝经后0.76","src":"第18、19页"},{"k":"OS（首次中期）","v":"HR 0.79；36个月97.0% vs 95.9%","src":"第20页"},{"k":"停药率","v":"5.3% vs 8.2%；因关节痛停药1.6% vs 3.7%","src":"第21、22页"},{"k":"PRO","v":">50%「零困扰」，约80%「一点点或更少困扰」；较AI更少关节痛，OR 1.44","src":"第23页"},{"k":"ITC（vs CDK4/6i）","v":"IDFS HR 1.01/1.02、OS 0.95/0.99（相当）；5项安全性指标显著更优；间接比较","src":"第25页"}],"topics":["作用机制","上市规划","研究设计","疗效数据","安全耐受","对比定位"],"meta":{"source":"吉雷司群人人过关考试幻灯","version":"V1"}};</script>
+<script>
+(function(){
+'use strict';
+var Q=DATA.questions, KMS=DATA.kms, REF=DATA.quickref, TOPICS=DATA.topics, META=DATA.meta;
+var QBY={};Q.forEach(function(q){QBY[q.id]=q;});
+var LET='ABCDEF';
+var TYPE_NAME={single:'单选',multi:'多选',blank:'填空'};
+var EXAM_SEC=720, EXAM_N={single:10,multi:5,blank:5}, PTS=5, PASS=80, PARTIAL=2;
+var ACK_VER=1;
+var CIRC='①②③④⑤⑥';
+
+/* ---------- storage ---------- */
+var NS='girx1.';var mem={};
+function sget(k,d){try{var v=localStorage.getItem(NS+k);return v==null?(k in mem?mem[k]:d):JSON.parse(v);}catch(e){return k in mem?mem[k]:d;}}
+function sset(k,v){mem[k]=v;try{localStorage.setItem(NS+k,JSON.stringify(v));}catch(e){}}
+function sdel(k){delete mem[k];try{localStorage.removeItem(NS+k);}catch(e){}}
+
+/* ---------- utils ---------- */
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function range(n){var a=[];for(var i=0;i<n;i++)a.push(i);return a;}
+function nopt(q){return q.type==='blank'?0:q.options.length;}
+function ansIdx(q){return q.answer.split('').map(function(c){return LET.indexOf(c);}).sort();}
+function sameSet(a,b){if(a.length!==b.length)return false;a=a.slice().sort();b=b.slice().sort();for(var i=0;i<a.length;i++)if(a[i]!==b[i])return false;return true;}
+function letters(q,sel,order){order=order||range(nopt(q));return (sel||[]).map(function(i){return LET[order.indexOf(i)];}).sort().join('');}
+function fmtTime(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+function fmtDate(t){var d=new Date(t);return (d.getMonth()+1)+'月'+d.getDate()+'日 '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
+function fmtPts(x){x=Math.round(x*10)/10;return String(x);}
+var toastT;function toast(msg){var el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';document.body.appendChild(el);}el.textContent=msg;el.style.display='block';clearTimeout(toastT);toastT=setTimeout(function(){el.style.display='none';},1700);}
+
+/* ---------- 填空判分 ---------- */
+// 全角转半角、去空格和常见单位/修饰词；两边都是数字时按数值比较（0.7 = 0.70）。
+var STRIP=['纳摩尔','个月','小时','左右','大约','超过','nm','hr','约','倍','例','人','名','%','％','mg','毫克','岁','年','月','日','号','h','>','＞','≥','<','＜','≤','~','～'];
+function norm(s){
+  s=String(s==null?'':s).replace(/[！-～]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);}).replace(/[\s　]+/g,'').toLowerCase();
+  s=s.replace(/。/g,'.').replace(/[，,]/g,'');
+  STRIP.forEach(function(u){s=s.split(u).join('');});
+  return s;
+}
+function numOf(s){return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)?parseFloat(s):null;}
+function blankHit(val,accepts){var v=norm(val);if(!v)return false;var vn=numOf(v);
+  return accepts.some(function(a){var x=norm(a);if(x===v)return true;var xn=numOf(x);return vn!==null&&xn!==null&&Math.abs(vn-xn)<1e-9;});}
+function blankMarks(q,vals){vals=vals||[];return q.blanks.map(function(acc,k){return blankHit(vals[k],acc);});}
+function hasAns(q,sel){sel=sel||[];return q.type==='blank'?sel.some(function(v){return v&&String(v).trim();}):sel.length>0;}
+function isRight(q,sel){sel=sel||[];if(q.type==='blank')return blankMarks(q,sel).every(Boolean);return sameSet(sel,ansIdx(q));}
+function blankAnswer(q){return q.blanks.map(function(a){return a[0];});}
+function scoreOf(q,sel){sel=sel||[];if(!hasAns(q,sel))return 0;
+  if(q.type==='blank'){var m=blankMarks(q,sel);return PTS*m.filter(Boolean).length/m.length;}
+  var ans=ansIdx(q);if(sameSet(sel,ans))return PTS;
+  if(q.type==='multi'&&sel.every(function(i){return ans.indexOf(i)>=0;}))return PARTIAL;return 0;}
+
+/* ---------- records ---------- */
+function rec(){return sget('rec',{});}           // qid -> {s:[sel], ok:bool, v:viewed, t}
+function setRec(qid,sel,ok,viewed){var r=rec();r[qid]={s:sel,ok:ok,v:!!viewed,t:Date.now()};sset('rec',r);if(!ok)addWrong(qid);}
+function wrongs(){return sget('wrong',[]);}
+function addWrong(id){var w=wrongs();if(w.indexOf(id)<0){w.push(id);sset('wrong',w);}}
+function delWrong(id){sset('wrong',wrongs().filter(function(x){return x!==id;}));}
+function favs(){return sget('fav',[]);}
+function toggleFav(id){var f=favs();var i=f.indexOf(id);if(i<0)f.push(id);else f.splice(i,1);sset('fav',f);return i<0;}
+
+/* ---------- router ---------- */
+var app=document.getElementById('app');
+var view={};
+function go(h){if(location.hash===h)render();else location.hash=h;}
+window.addEventListener('hashchange',function(){view={};stopTimer();render();window.scrollTo(0,0);});
+function parts(){return (location.hash||'#/').slice(2).split('/');}
+function render(){
+  closeSheet();
+  if(sget('ack',0)!==ACK_VER)return vGate();
+  var p=parts();var r=p[0]||'';
+  if(r==='')return vHome();
+  if(r==='practice')return vPractice();
+  if(r==='random')return p[1]==='run'?vSession('random'):vRandomSetup();
+  if(r==='exam')return p[1]==='run'?vExamRun():p[1]==='result'?vExamResult(p[2]):vExamIntro();
+  if(r==='book')return p[2]==='run'?vSession('book-'+p[1]):vBook(p[1]);
+  if(r==='km')return p[1]!=null&&p[1]!==''?vKm(+p[1]):vKms();
+  if(r==='ref')return vRef();
+  if(r==='about')return vAbout();
+  return vHome();
+}
+function top(title,back,extra){return '<div class="top">'+(back!==false?'<button class="back" data-act="back" data-arg="'+esc(back||'#/')+'">‹ 返回</button>':'')+'<h1>'+esc(title)+'</h1>'+(extra||'')+'</div>';}
+function bar(html){return '<div class="bar"><div class="bar-in">'+html+'</div></div>';}
+function foot(){return '<div class="foot">罗氏内部培训资料 · 仅限罗氏员工内部学习，严禁外传<br>非罗氏员工不得查看、转载或传播，违者赵亚光将依法追究责任 · 数据只存在本机</div>';}
+
+/* ---------- 声明确认 ---------- */
+function vGate(){
+  app.innerHTML='<div class="gate"><h1>使用前请确认</h1><p class="sub">吉雷司群 · 人人过关随身练</p><div class="card">'+
+    '<p>本程序内容源自罗氏内部培训资料《吉雷司群人人过关考试幻灯》，<b>仅限罗氏员工内部学习使用，只能在罗氏内部流转</b>。</p>'+
+    '<p><b>非罗氏员工不得查看、下载、转载或传播本程序及其中任何内容；如有违反，赵亚光将依法追究相关责任。</b></p>'+
+    '<p>吉雷司群在中国尚未获批上市。题目中的研究数据与上市规划仅供内部培训，不得用于对外推广或客户拜访。</p></div>'+
+    '<button class="btn block" data-act="ack">我是罗氏员工，已知悉并同意</button>'+
+    '<p class="note" style="text-align:center;margin-top:12px">不是罗氏员工？请立即关闭本页面。</p></div>';
+}
+
+/* ---------- home ---------- */
+function vHome(){
+  var r=rec();var ids=Object.keys(r).filter(function(k){return QBY[k];});
+  var done=ids.length, ok=ids.filter(function(k){return r[k].ok;}).length;
+  var hist=sget('examHist',[]);var best=hist.reduce(function(m,h){return Math.max(m,h.score);},-1);
+  var kd=sget('kmDone',{});var kn=Object.keys(kd).length;
+  var cnt={single:0,multi:0,blank:0};Q.forEach(function(q){cnt[q.type]++;});
+  var h='<div class="hero"><h1>吉雷司群 · 人人过关随身练</h1><p>依据《'+esc(META.source)+'》出题 · 共 '+Q.length+' 题（单选 '+cnt.single+' · 多选 '+cnt.multi+' · 填空 '+cnt.blank+'）</p>'+
+  '<div class="stats"><div class="stat"><b>'+done+'</b><span>已练题数</span></div><div class="stat"><b>'+(done?Math.round(ok/done*100)+'%':'—')+'</b><span>正确率</span></div><div class="stat"><b>'+wrongs().length+'</b><span>错题</span></div><div class="stat"><b>'+(best<0?'—':fmtPts(best)+(best>=PASS?' ✓':''))+'</b><span>考试最高分</span></div></div></div>';
+  h+='<div class="wrap">';
+  h+='<div class="redbox" style="margin-bottom:12px">罗氏内部资料，仅限罗氏员工学习，严禁外传。吉雷司群在中国尚未获批，内容不得用于对外推广。</div>';
+  h+=modeBtn('1','练习模式','按幻灯顺序从第 1 题做到最后，可按章节、题型筛选，答完即揭晓，附解析和幻灯页码','#/practice');
+  h+=modeBtn('2','随机模式','题目和选项顺序每次打乱，自选章节、题型和题量','#/random');
+  h+=modeBtn('3','过关考试','随机 10 道单选 + 5 道多选 + 5 道填空，限时 12 分钟，满分 100 分，'+PASS+' 分过关','#/exam');
+  h+=modeBtn('4','讲解自测','14 页重点幻灯：先用自己的话讲一遍，再对照关键信息逐条自评（已练 '+kn+'/'+KMS.length+'）','#/km');
+  h+='<div class="sec-title">工具</div><div class="tools">'+
+     toolBtn(wrongs().length,'错题本','#/book/wrong')+toolBtn(favs().length,'收藏','#/book/fav')+toolBtn('速','数字速查','#/ref')+toolBtn('?','使用说明','#/about')+'</div>';
+  h+='</div>'+foot();
+  app.innerHTML=h;
+}
+function modeBtn(no,t,d,href){return '<button class="mode" data-act="go" data-arg="'+href+'"><span class="no">'+no+'</span><span><h3>'+esc(t)+'</h3><p>'+esc(d)+'</p></span></button>';}
+function toolBtn(n,t,href){return '<button class="tool" data-act="go" data-arg="'+href+'"><b>'+esc(n)+'</b>'+esc(t)+'</button>';}
+
+/* ---------- question card ---------- */
+function stemHtml(q){if(q.type!=='blank')return esc(q.stem);var k=0;return esc(q.stem).split('____').map(function(s,i){return i?'<span class="slot">'+CIRC[k++]+'</span>'+s:s;}).join('');}
+function badges(q){return '<span class="badge '+(q.type==='single'?'':q.type)+'">'+TYPE_NAME[q.type]+'</span><span class="badge topic">'+esc(q.topic)+'</span>';}
+// ctx: {q, order, sel, revealed, viewed, interactive}
+function qCard(ctx,head){
+  var q=ctx.q,sel=ctx.sel||[];
+  var h='<div class="card"><div class="q-meta">'+(head||'')+badges(q)+'</div>';
+  h+='<p class="q-stem">'+stemHtml(q)+'</p>';
+  if(q.type==='blank'){
+    var marks=ctx.revealed?blankMarks(q,sel):null;var allNum=function(acc){return acc.every(function(a){return numOf(norm(a))!==null;});};
+    q.blanks.forEach(function(acc,k){
+      var cls=marks?(marks[k]?'ok':'bad'):'';
+      h+='<div class="bl"><span class="no">'+CIRC[k]+'</span><input type="text" '+(allNum(acc)?'inputmode="decimal" ':'')+'autocomplete="off" autocapitalize="off" spellcheck="false" data-inp="bl" data-k="'+k+'" class="'+cls+'" value="'+esc(sel[k]||'')+'" placeholder="'+(marks?'未作答':'填第 '+(k+1)+' 空')+'" '+(ctx.revealed||!ctx.interactive?'disabled':'')+'>'+
+         (marks&&!marks[k]?'<span class="ans">正确：'+esc(acc[0])+'</span>':'')+'</div>';
+    });
+    if(!ctx.revealed&&ctx.interactive)h+='<p class="note" style="margin:2px 0 4px">只填数字或关键词即可，单位、百分号可写可不写。</p>';
+  }else{
+    var order=ctx.order||range(nopt(q)),ans=ansIdx(q);
+    order.forEach(function(oi,pos){
+      var cls='opt'+(q.type==='multi'?' multi':'');
+      if(ctx.revealed){var isA=ans.indexOf(oi)>=0,isS=sel.indexOf(oi)>=0;if(isA)cls+=' right';else if(isS)cls+=' wrong';}
+      else if(sel.indexOf(oi)>=0)cls+=' sel';
+      h+='<button class="'+cls+'" '+(ctx.revealed||!ctx.interactive?'disabled':'data-act="pick" data-arg="'+oi+'"')+'><span class="k">'+LET[pos]+'</span><span>'+esc(q.options[oi])+'</span></button>';
+    });
+  }
+  if(ctx.revealed)h+=verdict(q,sel,ctx.order,ctx.viewed);
+  return h+'</div>';
+}
+function verdict(q,sel,order,viewed){
+  var right=isRight(q,sel),cls,title;
+  if(viewed&&!hasAns(q,sel)){cls='view';title='正确答案：<b>'+esc(corrText(q,order))+'</b>';}
+  else if(right){cls='ok';title='回答正确';}
+  else if(q.type==='blank'){var m=blankMarks(q,sel),n=m.filter(Boolean).length;cls=n?'half':'bad';title=(n?'答对 '+n+' / '+m.length+' 空':'回答错误')+'　正确答案：<b>'+esc(corrText(q,order))+'</b>';}
+  else{var ans=ansIdx(q);var miss=q.type==='multi'&&sel.length&&sel.every(function(i){return ans.indexOf(i)>=0;});cls='bad';title=(miss?'少选了':'回答错误')+'　你选 '+(letters(q,sel,order)||'未选')+'，正确答案 <b>'+letters(q,ans,order)+'</b>';}
+  return '<div class="verdict '+cls+'">'+title+'<div class="explain">'+esc(q.explain)+'<span class="src">出处：'+esc(q.source)+'</span></div></div>';
+}
+function corrText(q,order){return q.type==='blank'?blankAnswer(q).map(function(a,k){return CIRC[k]+' '+a;}).join('　'):letters(q,ansIdx(q),order);}
+
+/* ---------- practice (sequential) ---------- */
+function pFilter(){return sget('pFilter',{topics:[],type:''});}
+function pList(){var f=pFilter();return Q.filter(function(q){return (!f.topics.length||f.topics.indexOf(q.topic)>=0)&&(!f.type||q.type===f.type);});}
+function pKey(){var f=pFilter();return 'pPos.'+(f.topics.slice().sort().join(',')||'all')+'.'+(f.type||'all');}
+function typeChips(cur,act){return ['single','multi','blank'].map(function(t){return '<button class="chip'+(cur===t?' on':'')+'" data-act="'+act+'" data-arg="'+t+'">'+TYPE_NAME[t]+'</button>';}).join('');}
+function vPractice(){
+  var list=pList();var f=pFilter();
+  var pos=Math.min(sget(pKey(),0),Math.max(0,list.length-1));
+  var h=top('练习模式','#/','<span class="tag">'+(list.length?(pos+1)+' / '+list.length:'0')+'</span>');
+  h+='<div class="wrap"><div class="chips" style="margin-bottom:10px">'+TOPICS.map(function(t){return '<button class="chip'+(f.topics.indexOf(t)>=0?' on':'')+'" data-act="pTopic" data-arg="'+esc(t)+'">'+esc(t)+'</button>';}).join('')+
+     typeChips(f.type,'pType')+((f.topics.length||f.type)?'<button class="link" data-act="pReset">一键重置</button>':'')+'</div>';
+  if(!list.length){app.innerHTML=h+'<div class="empty">暂无数据</div></div>';return;}
+  var q=list[pos];var r=rec()[q.id];
+  var vs=view.p&&view.p.id===q.id?view.p:{id:q.id,sel:r?r.s.slice():[],revealed:!!r,viewed:r&&r.v};
+  view.p=vs;
+  h+='<div class="progress"><i style="width:'+((pos+1)/list.length*100)+'%"></i></div>';
+  h+=qCard({q:q,sel:vs.sel,revealed:vs.revealed,viewed:vs.viewed,interactive:true},'<span>第 '+(pos+1)+' 题</span>');
+  var fav=favs().indexOf(q.id)>=0;
+  h+='<div class="row" style="margin-top:-2px">';
+  if(!vs.revealed){
+    if(q.type!=='single')h+='<button class="btn" data-act="pSubmit" '+(hasAns(q,vs.sel)?'':'disabled')+'>提交答案</button>';
+    h+='<button class="btn ghost" data-act="pView">看答案</button>';
+  }else h+='<button class="btn gray" data-act="pRedo">重做本题</button>';
+  h+='<button class="btn gray'+(fav?' fav-on':'')+'" data-act="fav" data-arg="'+q.id+'">'+(fav?'已收藏':'收藏')+'</button></div></div>';
+  h+=bar('<button class="btn gray" data-act="pMove" data-arg="-1" '+(pos?'':'disabled')+'>上一题</button><button class="mid" data-act="pSheet">题号 ▴</button><button class="btn" data-act="pMove" data-arg="1" '+(pos<list.length-1?'':'disabled')+'>下一题</button>');
+  app.innerHTML=h;
+}
+function pPick(oi){var vs=view.p,q=QBY[vs.id];if(vs.revealed)return;
+  if(q.type==='single'){vs.sel=[oi];vs.revealed=true;setRec(q.id,vs.sel,isRight(q,vs.sel));}
+  else{var i=vs.sel.indexOf(oi);if(i<0)vs.sel.push(oi);else vs.sel.splice(i,1);}
+  render();
+}
+
+/* ---------- sheet (jump grid) ---------- */
+function openSheet(html){closeSheet();var m=document.createElement('div');m.className='sheet-mask';m.innerHTML='<div class="sheet">'+html+'</div>';m.addEventListener('click',function(e){if(e.target===m)closeSheet();});document.body.appendChild(m);}
+function closeSheet(){var m=document.querySelector('.sheet-mask');if(m)m.remove();}
+function pSheet(){
+  var list=pList(),r=rec(),pos=sget(pKey(),0);
+  var h='<h3>题号</h3><div class="legend"><span><i style="background:var(--ok-bg);border:1px solid #A7DDB7"></i>答对</span><span><i style="background:var(--bad-bg);border:1px solid #F3B4AD"></i>答错或看了答案</span><span><i style="background:#fff;border:1px solid var(--line)"></i>未做</span></div><div class="grid">';
+  list.forEach(function(q,i){var x=r[q.id];h+='<button class="cell'+(x?(x.ok?' r':' w'):'')+(i===pos?' cur':'')+'" data-act="pJump" data-arg="'+i+'">'+(i+1)+'</button>';});
+  h+='</div><div style="margin-top:14px"><button class="btn gray block" data-act="pClear">清空练习记录</button></div>';
+  openSheet(h);
+}
+
+/* ---------- random / book sessions ---------- */
+function rsPool(st){return Q.filter(function(q){return (!st.topics.length||st.topics.indexOf(q.topic)>=0)&&(!st.type||q.type===st.type);});}
+function vRandomSetup(){
+  var st=view.rs||(view.rs={topics:sget('rsTopics',[]),type:'',n:sget('rsN',20)});
+  var pool=rsPool(st);
+  var h=top('随机模式','#/')+'<div class="wrap">';
+  var ses=sget('ses.random',null);
+  if(ses&&ses.idx<ses.ids.length)h+='<div class="infobox" style="margin-bottom:12px">上次还有一组没做完（'+Object.keys(ses.ans).length+'/'+ses.ids.length+'）。<button class="link" data-act="go" data-arg="#/random/run">继续上次</button></div>';
+  h+='<div class="card"><div class="h4">章节（可多选，不选即全部）</div><div class="chips">'+TOPICS.map(function(t){return '<button class="chip'+(st.topics.indexOf(t)>=0?' on':'')+'" data-act="rsTopic" data-arg="'+esc(t)+'">'+esc(t)+'</button>';}).join('')+(st.topics.length?'<button class="link" data-act="rsReset">一键重置</button>':'')+'</div>';
+  h+='<div class="h4" style="margin-top:14px">题型</div><div class="chips"><button class="chip'+(!st.type?' on':'')+'" data-act="rsType" data-arg="">全部</button>'+typeChips(st.type,'rsType')+'</div>';
+  var n=Math.min(st.n,pool.length);
+  h+='<div class="h4" style="margin-top:14px">本次题量（共 '+pool.length+' 题可抽）</div><div class="chips">'+[10,20,30,50].filter(function(x){return x<pool.length;}).map(function(x){return '<button class="chip'+(n===x?' on':'')+'" data-act="rsN" data-arg="'+x+'">'+x+' 题</button>';}).join('')+
+     '<button class="chip'+(n===pool.length?' on':'')+'" data-act="rsN" data-arg="'+pool.length+'">全部</button></div>'+
+     '<div style="margin-top:10px;font-size:14px;color:var(--ink-2)">自定义：<input type="number" min="1" max="'+pool.length+'" value="'+n+'" data-inp="rsN"> 题</div></div>';
+  h+='<p class="note">每次开始都会重新打乱题目顺序和选项顺序；答完即揭晓对错，也可以直接看答案。</p></div>';
+  h+=bar('<button class="btn" data-act="rsStart" '+(pool.length?'':'disabled')+'>开始练习（'+n+' 题）</button>');
+  app.innerHTML=h;
+}
+function newSession(ids){var orders={};ids.forEach(function(id){var q=QBY[id];orders[id]=q.type==='blank'?null:shuffle(range(nopt(q)));});return {ids:ids,orders:orders,idx:0,ans:{},t:Date.now()};}
+function vSession(kind){
+  var key='ses.'+kind;var ses=sget(key,null);
+  var title=kind==='random'?'随机模式':kind==='book-wrong'?'错题重练':'收藏练习';
+  var back=kind==='random'?'#/random':'#/book/'+kind.slice(5);
+  if(!ses||!ses.ids.length){app.innerHTML=top(title,back)+'<div class="empty">暂无数据</div>';return;}
+  if(ses.idx>=ses.ids.length)return vSessionEnd(kind,ses,title,back);
+  var id=ses.ids[ses.idx],q=QBY[id];if(!q){ses.idx++;sset(key,ses);return render();}
+  var a=ses.ans[id]||{sel:[],revealed:false};
+  view.s={kind:kind,key:key};
+  var h=top(title,back,'<span class="tag">'+(ses.idx+1)+' / '+ses.ids.length+'</span>')+'<div class="wrap">';
+  h+='<div class="progress"><i style="width:'+((ses.idx+1)/ses.ids.length*100)+'%"></i></div>';
+  h+=qCard({q:q,order:ses.orders[id],sel:a.sel,revealed:a.revealed,viewed:a.viewed,interactive:true},'<span>第 '+(ses.idx+1)+' 题</span>');
+  var fav=favs().indexOf(id)>=0;
+  h+='<div class="row">';
+  if(!a.revealed){if(q.type!=='single')h+='<button class="btn" data-act="sSubmit" '+(hasAns(q,a.sel)?'':'disabled')+'>提交答案</button>';h+='<button class="btn ghost" data-act="sView">看答案</button>';}
+  h+='<button class="btn gray'+(fav?' fav-on':'')+'" data-act="fav" data-arg="'+id+'">'+(fav?'已收藏':'收藏')+'</button></div>';
+  if(kind==='book-wrong'&&a.revealed&&!a.viewed&&isRight(q,a.sel))h+='<p class="note">答对了，这题已从错题本移出。</p>';
+  h+='</div>';
+  h+=bar('<button class="btn gray" data-act="sMove" data-arg="-1" '+(ses.idx?'':'disabled')+'>上一题</button><button class="mid" data-act="sQuit">结束</button><button class="btn" data-act="sMove" data-arg="1">'+(ses.idx<ses.ids.length-1?'下一题':'看结果')+'</button>');
+  app.innerHTML=h;
+}
+function sAnswer(fn){var k=view.s.key;var ses=sget(k,null);var id=ses.ids[ses.idx],q=QBY[id];var a=ses.ans[id]||{sel:[],revealed:false};fn(a,q);ses.ans[id]=a;sset(k,ses);
+  if(a.revealed&&!a.recorded){a.recorded=true;ses.ans[id]=a;sset(k,ses);var ok=!a.viewed&&isRight(q,a.sel);setRec(id,a.sel,ok,a.viewed);if(view.s.kind==='book-wrong'&&ok)delWrong(id);}
+  render();}
+function vSessionEnd(kind,ses,title,back){
+  var ids=ses.ids,ok=0,wrong=[];
+  ids.forEach(function(id){var a=ses.ans[id];if(a&&a.revealed&&!a.viewed&&isRight(QBY[id],a.sel))ok++;else wrong.push(id);});
+  var h=top(title+' · 结果',back)+'<div class="wrap"><div class="card"><div class="big-score"><b>'+ok+'</b><span> / '+ids.length+' 题答对</span></div>'+
+    '<div class="kv"><span>正确率</span><b>'+Math.round(ok/ids.length*100)+'%</b></div><div class="kv"><span>答错、没做或看了答案</span><b>'+wrong.length+' 题</b></div></div>';
+  if(wrong.length)h+='<div class="sec-title">需要再看的题</div>'+wrong.map(function(id){return reviewItem(QBY[id],(ses.ans[id]||{}).sel||[],ses.orders[id],null);}).join('');
+  h+='</div>'+bar('<button class="btn gray" data-act="go" data-arg="#/">回首页</button>'+(kind==='random'?'<button class="btn" data-act="rsAgain">再来一组</button>':'<button class="btn" data-act="go" data-arg="'+back+'">返回列表</button>'));
+  app.innerHTML=h;
+}
+function reviewItem(q,sel,order,pts){
+  sel=sel||[];
+  var h='<div class="rv"><div class="rv-h">'+badges(q)+(pts!=null?'<span class="pts '+(pts>=PTS?'ok':pts>0?'half':'bad')+'">'+fmtPts(pts)+' 分</span>':'')+'</div><div class="rv-s">'+stemHtml(q)+'</div>';
+  if(q.type==='blank'){
+    var m=blankMarks(q,sel);
+    q.blanks.forEach(function(acc,k){h+='<div class="rv-o'+(m[k]?' c':'')+'">'+CIRC[k]+' 你填：'+esc(sel[k]&&String(sel[k]).trim()?sel[k]:'未作答')+(m[k]?'（正确）':'　正确答案：<b>'+esc(acc[0])+'</b>')+'</div>';});
+  }else{
+    order=order||range(nopt(q));var ans=ansIdx(q);
+    order.forEach(function(oi,pos){var c=ans.indexOf(oi)>=0,s=sel.indexOf(oi)>=0;h+='<div class="rv-o'+(c?' c':s?' x':'')+'">'+LET[pos]+'. '+esc(q.options[oi])+(c&&s?'（你选对了）':c?'（正确答案）':s?'（你选的）':'')+'</div>';});
+    h+='<div class="rv-a" style="margin-top:6px">你选 <b>'+(letters(q,sel,order)||'未作答')+'</b>，正确答案 <b>'+letters(q,ans,order)+'</b></div>';
+  }
+  h+='<div class="explain">'+esc(q.explain)+'<span class="src">出处：'+esc(q.source)+'</span></div>';
+  return h+'</div>';
+}
+
+/* ---------- book ---------- */
+function vBook(which){
+  var ids=(which==='fav'?favs():wrongs()).filter(function(id){return QBY[id];});
+  var title=which==='fav'?'收藏':'错题本';
+  var h=top(title,'#/','<span class="tag">'+ids.length+' 题</span>')+'<div class="wrap">';
+  if(which!=='fav')h+='<p class="note" style="margin-top:0">答错的题、点过「看答案」的题、考试没拿满分的题会自动进来；在「错题重练」里答对就移出。</p>';
+  if(!ids.length){app.innerHTML=h+'<div class="empty">暂无数据</div></div>';return;}
+  var r=rec();
+  ids.slice().reverse().forEach(function(id){var x=r[id];h+=reviewItem(QBY[id],x?x.s:[],null,null).replace(/<\/div>$/,'<div style="text-align:right;margin-top:4px"><button class="link" data-act="bookDel" data-arg="'+which+':'+id+'">移出</button></div></div>');});
+  h+='</div>'+bar('<button class="btn gray" data-act="bookClear" data-arg="'+which+'">清空</button><button class="btn" data-act="bookRun" data-arg="'+which+'">'+(which==='fav'?'练习收藏题':'错题重练')+'（'+ids.length+'）</button>');
+  app.innerHTML=h;
+}
+
+/* ---------- exam ---------- */
+var timer=null;function stopTimer(){if(timer){clearInterval(timer);timer=null;}}
+function vExamIntro(){
+  var ses=sget('ses.exam',null);var hist=sget('examHist',[]);
+  var h=top('过关考试','#/')+'<div class="wrap">';
+  if(ses&&!ses.done&&Date.now()-ses.start<EXAM_SEC*1000)h+='<div class="infobox" style="margin-bottom:12px">有一场考试正在进行。<button class="link" data-act="go" data-arg="#/exam/run">回到考试</button></div>';
+  h+='<div class="card"><div class="h4">规则</div><ul class="b"><li>每次从题库随机抽 <b>10 道单选 + 5 道多选 + 5 道填空</b>，尽量覆盖各个章节，选项顺序也会打乱</li><li>限时 <b>12 分钟</b>，时间到自动交卷</li><li>每题 5 分，满分 100 分，<b>'+PASS+' 分及以上为过关</b></li><li>单选选对得 5 分；多选全部选对得 5 分，少选（选的都对但没选全）得 2 分，有选错得 0 分；填空按答对的空数给分（如两空答对一空得 2.5 分）</li><li>交卷前不显示对错；交卷后可以看每题答案、解析、出处页码和各章节得分</li></ul></div>';
+  if(hist.length){h+='<div class="sec-title">最近的考试</div><div class="card">'+hist.slice(0,8).map(function(x,i){return '<div class="kv"><span>'+fmtDate(x.t)+' · 用时 '+fmtTime(x.used)+'</span><span><b>'+fmtPts(x.score)+'</b> 分'+(x.score>=PASS?' ✓':'')+' <button class="link" data-act="go" data-arg="#/exam/result/'+i+'">复盘</button></span></div>';}).join('')+'</div>';}
+  h+='</div>'+bar('<button class="btn" data-act="examStart">开始考试</button>');
+  app.innerHTML=h;
+}
+function pickBal(pool,n){var by={};shuffle(pool).forEach(function(q){(by[q.topic]=by[q.topic]||[]).push(q);});var ts=shuffle(Object.keys(by));var out=[];
+  while(out.length<n){var any=false;ts.forEach(function(t){if(out.length<n&&by[t].length){out.push(by[t].shift());any=true;}});if(!any)break;}return out;}
+function examStart(){
+  var ids=[];['single','multi','blank'].forEach(function(t){ids=ids.concat(shuffle(pickBal(Q.filter(function(q){return q.type===t;}),EXAM_N[t])).map(function(q){return q.id;}));});
+  var ses=newSession(ids);ses.start=Date.now();ses.done=false;sset('ses.exam',ses);go('#/exam/run');
+}
+function examLeft(ses){return EXAM_SEC-(Date.now()-ses.start)/1000;}
+function vExamRun(){
+  var ses=sget('ses.exam',null);
+  if(!ses||ses.done){go('#/exam');return;}
+  if(examLeft(ses)<=0){examSubmit(true);return;}
+  var id=ses.ids[ses.idx],q=QBY[id];var sel=(ses.ans[id]||{}).sel||[];
+  var answered=ses.ids.filter(function(x){return ses.ans[x]&&hasAns(QBY[x],ses.ans[x].sel);}).length;
+  var h=top('考试中',false,'<span class="tag" id="clock">'+fmtTime(examLeft(ses))+'</span>')+'<div class="wrap">';
+  var lastT='';h+='<div class="enav">';
+  ses.ids.forEach(function(x,i){var t=QBY[x].type;if(t!==lastT){h+='<div class="sep">'+TYPE_NAME[t]+'</div>';lastT=t;}var a=ses.ans[x]&&hasAns(QBY[x],ses.ans[x].sel);h+='<button class="cell'+(a?' done':'')+(i===ses.idx?' cur':'')+'" data-act="eJump" data-arg="'+i+'" data-cell="'+i+'">'+(i+1)+'</button>';});
+  h+='</div>';
+  h+=qCard({q:q,order:ses.orders[id],sel:sel,revealed:false,interactive:true},'<span>第 '+(ses.idx+1)+' / '+ses.ids.length+' 题</span>');
+  h+='<p class="note" id="answered">已作答 '+answered+' / '+ses.ids.length+(q.type==='multi'?'　多选题可选多个，再点一次取消':'')+'</p></div>';
+  h+=bar('<button class="btn gray" data-act="eMove" data-arg="-1" '+(ses.idx?'':'disabled')+'>上一题</button>'+(ses.idx<ses.ids.length-1?'<button class="btn ghost" data-act="eMove" data-arg="1">下一题</button>':'')+'<button class="btn" data-act="eSubmit">交卷</button>');
+  app.innerHTML=h;
+  stopTimer();timer=setInterval(function(){var s2=sget('ses.exam',null);if(!s2||s2.done){stopTimer();return;}var l=examLeft(s2);var c=document.getElementById('clock');if(c){c.textContent=fmtTime(l);if(l<=60)c.className='tag red';}if(l<=0){stopTimer();examSubmit(true);}},500);
+}
+function ePick(oi){var ses=sget('ses.exam',null);var id=ses.ids[ses.idx],q=QBY[id];var a=ses.ans[id]||{sel:[]};
+  if(q.type==='single')a.sel=[oi];else{var i=a.sel.indexOf(oi);if(i<0)a.sel.push(oi);else a.sel.splice(i,1);}
+  ses.ans[id]=a;sset('ses.exam',ses);
+  if(q.type==='single'&&ses.idx<ses.ids.length-1){ses.idx++;sset('ses.exam',ses);setTimeout(render,180);render();}else render();}
+function examSubmit(auto){
+  var ses=sget('ses.exam',null);if(!ses||ses.done)return;
+  stopTimer();
+  var used=Math.min(EXAM_SEC,(Date.now()-ses.start)/1000);
+  var r=rec();
+  var detail=ses.ids.map(function(id){var sel=(ses.ans[id]||{}).sel||[];var q=QBY[id];var p=scoreOf(q,sel);if(p<PTS)addWrong(id);
+    r[id]={s:sel,ok:p>=PTS,v:false,t:Date.now()};return {id:id,sel:sel,order:ses.orders[id],pts:p};});
+  sset('rec',r);
+  var score=Math.round(detail.reduce(function(s,d){return s+d.pts;},0)*10)/10;
+  var hist=sget('examHist',[]);hist.unshift({t:Date.now(),score:score,used:Math.round(used),auto:!!auto,detail:detail});sset('examHist',hist.slice(0,20));
+  ses.done=true;sset('ses.exam',ses);
+  if(auto)toast('时间到，已自动交卷');
+  go('#/exam/result/0');
+}
+function vExamResult(i){
+  var hist=sget('examHist',[]);var x=hist[+i||0];if(!x){go('#/exam');return;}
+  var h=top('考试结果','#/exam')+'<div class="wrap">';
+  var by={single:0,multi:0,blank:0},cnt={single:0,multi:0,blank:0};x.detail.forEach(function(d){var q=QBY[d.id];if(!q)return;by[q.type]+=d.pts;cnt[q.type]++;});
+  var pass=x.score>=PASS;
+  h+='<div class="card"><div class="big-score"><b>'+fmtPts(x.score)+'</b><span> 分</span><br><span class="pass '+(pass?'y':'n')+'">'+(pass?'已过关':'未过关（'+PASS+' 分过关）')+'</span></div>'+
+    '<div class="kv"><span>用时</span><b>'+fmtTime(x.used)+(x.auto?'（时间到自动交卷）':'')+'</b></div>'+
+    ['single','multi','blank'].map(function(t){return '<div class="kv"><span>'+TYPE_NAME[t]+'（'+cnt[t]+' 题，'+cnt[t]*PTS+' 分）</span><b>'+fmtPts(by[t])+' 分</b></div>';}).join('')+'</div>';
+  var tp={};x.detail.forEach(function(d){var q=QBY[d.id];if(!q)return;var o=tp[q.topic]||(tp[q.topic]={n:0,pts:0,max:0});o.n++;o.pts+=d.pts;o.max+=PTS;});
+  h+='<div class="sec-title">按章节看</div><div class="card">';var weak=null;
+  TOPICS.forEach(function(t){var o=tp[t];if(!o)return;var r=o.pts/o.max;if(!weak||r<weak.r)weak={t:t,r:r};var cls=r<0.6?'low':r<0.85?'mid':'high';
+    h+='<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:14.5px"><span>'+esc(t)+'　'+o.n+' 题</span><span>'+fmtPts(o.pts)+' / '+o.max+' 分</span></div><div class="meter '+cls+'"><i style="width:'+Math.round(r*100)+'%"></i></div></div>';});
+  h+='</div>';
+  var wrongN=x.detail.filter(function(d){return d.pts<PTS;}).length;
+  h+='<div class="sec-title">复盘建议</div><div class="card">';
+  if(!wrongN)h+='<p class="p">满分。可以去「讲解自测」把这些关键信息讲一遍，检验能不能脱稿讲清楚。</p><div style="margin-top:10px"><button class="btn ghost block" data-act="go" data-arg="#/km">去讲解自测</button></div>';
+  else{
+    h+='<ol class="b" style="margin:0"><li>先看下面 '+wrongN+' 道没拿满分的题，对照解析和幻灯页码弄清错在哪。</li>';
+    if(weak&&weak.r<1)h+='<li>本次最弱的章节是 <b>'+esc(weak.t)+'</b>，建议用练习模式把这一章过一遍。</li>';
+    h+='<li>错题已自动放进错题本，过两天用「错题重练」再做一次，答对就会移出。</li>';
+    if(!pass)h+='<li>'+PASS+' 分过关，可以多考几次，每次抽到的题都不一样。</li>';
+    h+='</ol><div class="row" style="margin-top:12px">'+(weak?'<button class="btn ghost" data-act="practiceTopic" data-arg="'+esc(weak.t)+'">练「'+esc(weak.t)+'」</button>':'')+'<button class="btn ghost" data-act="examRedoWrong" data-arg="'+(+i||0)+'">错题再做一遍</button></div>';
+  }
+  h+='</div><div class="sec-title">逐题复盘</div>';
+  x.detail.forEach(function(d,k){var q=QBY[d.id];if(!q)return;h+=reviewItem(q,d.sel,d.order,d.pts).replace('<div class="rv-h">','<div class="rv-h"><span>第 '+(k+1)+' 题</span>');});
+  h+='</div>'+bar('<button class="btn gray" data-act="go" data-arg="#/">回首页</button><button class="btn" data-act="examStart">再考一次</button>');
+  app.innerHTML=h;
+}
+
+/* ---------- 讲解自测 ---------- */
+function vKms(){
+  var d=sget('kmDone',{});
+  var h=top('讲解自测','#/')+'<div class="wrap">';
+  h+='<div class="infobox" style="margin-bottom:12px">人人过关要能脱稿讲清每页的关键信息。怎么练：先不看要点，用自己的话把这一页讲一遍（可以打字、用输入法的语音输入，或直接说出声），再打开关键信息逐条对照自评。标「官方KM」的来自幻灯备注里的【KM】，其余按幻灯标题和正文整理。</div>';
+  KMS.forEach(function(k,i){var x=d[i];h+='<button class="case" data-act="go" data-arg="#/km/'+i+'">'+(x?'<span class="done">已练 '+x.n+' 次 · '+esc(x.last)+'</span>':'')+'<span class="cno">'+esc(k.slide)+'</span><span class="off '+(k.official?'y':'n')+'">'+(k.official?'官方KM':'整理要点')+'</span><h3>'+esc(k.title)+'</h3><p>'+k.items.length+' 条关键信息</p></button>';});
+  h+='</div>'+foot();
+  app.innerHTML=h;
+}
+function vKm(i){
+  var k=KMS[i];if(!k){go('#/km');return;}
+  var st=view.k&&view.k.i===i?view.k:(view.k={i:i,shown:false,ck:{},draft:''});
+  var h=top(k.slide+' · '+k.title,'#/km','<span class="tag">'+(i+1)+' / '+KMS.length+'</span>')+'<div class="wrap">';
+  h+='<div class="card"><div class="h4">'+esc(k.title)+'<span class="off '+(k.official?'y':'n')+'" style="margin-left:8px;font-weight:400;font-size:12px;border-radius:6px;padding:0 6px">'+(k.official?'官方KM':'整理要点')+'</span></div><p class="note" style="margin:0">'+(k.official?'本页要点来自幻灯备注里的【KM】。':'幻灯备注里没有写KM，以下要点按本页标题和正文整理。')+'</p></div>';
+  h+='<div class="card"><div class="h4">第一步：先讲一遍</div><p class="note" style="margin-top:0">不看要点，把这一页要讲的关键信息讲出来。写下来的话，看要点时程序会帮你核对关键数字。</p><textarea data-inp="kmText" placeholder="在这里写下或用语音输入你的讲法（可留空）">'+esc(st.draft)+'</textarea>';
+  if(!st.shown)h+='<div style="margin-top:10px"><button class="btn block" data-act="kmShow">看关键信息并自评</button></div>';
+  h+='</div>';
+  if(st.shown){
+    h+='<div class="card"><div class="h4">第二步：逐条对照自评</div><p class="note" style="margin-top:0">讲到了就勾上。</p>';
+    k.items.forEach(function(it,j){h+='<label class="chk"><input type="checkbox" data-act="kmCheck" data-arg="'+j+'" '+(st.ck[j]?'checked':'')+'><span>'+esc(it)+'</span></label>';});
+    if(st.draft.trim())h+=kwBox(k.items.join('；'),st.draft);
+    var n=Object.keys(st.ck).filter(function(j){return st.ck[j];}).length;
+    var x=sget('kmDone',{})[i];
+    h+='<div class="kv" style="margin-top:6px"><span>自评</span><b>'+n+' / '+k.items.length+'</b></div>';
+    h+='<div class="row" style="margin-top:12px"><button class="btn gray" data-act="kmRestart">重讲一遍</button><button class="btn" data-act="kmFinish" data-arg="'+n+'/'+k.items.length+'">记录本次</button></div>'+(x?'<p class="note">已练 '+x.n+' 次，上次 '+fmtDate(x.t)+'，自评 '+esc(x.last)+'</p>':'')+'</div>';
+  }
+  h+='</div>'+bar('<button class="btn gray" data-act="go" data-arg="#/km/'+(i-1)+'" '+(i?'':'disabled')+'>上一页</button><button class="mid" data-act="go" data-arg="#/km">目录</button><button class="btn" data-act="go" data-arg="#/km/'+(i+1)+'" '+(i<KMS.length-1?'':'disabled')+'>下一页</button>');
+  app.innerHTML=h;
+}
+function keyNums(text){var out=[],seen={};var m=text.replace(/[A-Za-z]+\d[\w\-]*/g,' ').match(/\d+(?:\.\d+)?/g)||[];
+  m.forEach(function(n){if(n.length<2&&!/\./.test(n))return;if(!seen[n]){seen[n]=1;out.push(n);}});return out.slice(0,14);}
+function kwBox(ref,mine){
+  var ks=keyNums(ref);if(!ks.length)return '';
+  var M=mine.replace(/\s+/g,'');var hit=0;var h='<div class="kw">';
+  ks.forEach(function(k){var ok=M.indexOf(k)>=0;if(ok)hit++;h+='<span class="'+(ok?'hit':'miss')+'">'+(ok?'讲到 ':'没讲到 ')+esc(k)+'</span>';});
+  return h+'<span style="color:var(--ink-3)">关键数字 '+hit+'/'+ks.length+'</span></div>';
+}
+
+/* ---------- reference & about ---------- */
+function vRef(){
+  var h=top('数字速查','back')+'<div class="wrap"><p class="note" style="margin-top:0">考试和讲解常用的数字与出处页码，全部来自《'+esc(META.source)+'》。</p><div class="card"><table class="ref">';
+  REF.forEach(function(r){h+='<tr><td>'+esc(r.k)+'</td><td>'+esc(r.v)+'<span class="s">'+esc(r.src)+'</span></td></tr>';});
+  app.innerHTML=h+'</table></div></div>'+foot();
+}
+function vAbout(){
+  var h=top('使用说明','#/')+'<div class="wrap">';
+  h+='<div class="redbox" style="margin-bottom:12px"><b>使用须知</b><br>本程序内容源自罗氏内部培训资料，仅限罗氏员工内部学习使用，只能在罗氏内部流转。非罗氏员工不得查看、下载、转载或传播本程序及其中任何内容；如有违反，赵亚光将依法追究相关责任。吉雷司群在中国尚未获批上市，题目中的研究数据与上市规划仅供内部培训，不得用于对外推广或客户拜访。</div>';
+  h+='<div class="card"><div class="h4">四种模式</div><ul class="b"><li><b>练习模式</b>：按幻灯顺序从第 1 题做到最后。单选点一下即揭晓；多选和填空答好后点「提交答案」；想不起来点「看答案」。可按章节、题型筛选，自动记住做到哪一题。</li><li><b>随机模式</b>：题目和选项顺序每次重新打乱，自选题量（10、20、30、50、全部或自定义）。</li><li><b>过关考试</b>：随机 10 道单选 + 5 道多选 + 5 道填空，限时 12 分钟，'+PASS+' 分过关。交卷后看分数、各章节得分、逐题答案和解析。</li><li><b>讲解自测</b>：14 页重点幻灯，先用自己的话讲一遍，再对照关键信息逐条自评，记录练习次数。</li></ul></div>';
+  h+='<div class="card"><div class="h4">考试计分</div><p class="p">每题 5 分，满分 100 分，'+PASS+' 分及以上过关。单选选对得 5 分；多选全部选对得 5 分，少选（选的都对但没选全）得 2 分，有选错或未作答得 0 分；填空按答对的空数给分。时间到自动交卷。</p></div>';
+  h+='<div class="card"><div class="h4">填空题怎么填</div><p class="p">只填数字或关键词即可，单位、百分号、「约」字可写可不写，全角半角都认，0.7 和 0.70 都算对。机制类填空要按顺序填。</p></div>';
+  h+='<div class="card"><div class="h4">错题本与收藏</div><p class="p">答错的题、点过「看答案」的题、考试没拿满分的题自动进错题本，在「错题重练」里答对就移出。练习记录、错题、收藏、考试成绩都只存在你这台手机的浏览器里，不上传；换手机或清理浏览器数据后会清空。</p></div>';
+  h+='<div class="card"><div class="h4">题库说明</div><p class="p">共 '+Q.length+' 题，全部依据《'+esc(META.source)+'》出题，覆盖作用机制、上市规划、lidERA研究设计与人群、疗效、安全性与患者报告结局、与CDK4/6抑制剂方案的对比。每题附解析并标注幻灯页码。</p></div>';
+  h+='<div class="card"><div class="h4">添加到手机桌面</div><p class="p">iPhone 用 Safari 打开后点底部「分享」→「添加到主屏幕」；安卓在浏览器菜单里选「添加到桌面」。之后像小程序一样一点就开。</p></div>';
+  h+='<div style="margin-top:12px"><button class="btn gray block" data-act="resetAll">清空本机全部练习数据</button></div>';
+  app.innerHTML=h+'<p class="note" style="text-align:center">版本 '+esc(META.version)+'</p></div>'+foot();
+}
+
+/* ---------- events ---------- */
+app.addEventListener('click',function(e){
+  var el=e.target.closest('[data-act]');if(!el||el.disabled)return;
+  var act=el.getAttribute('data-act'),arg=el.getAttribute('data-arg');
+  if(act==='kmCheck'){view.k.ck[arg]=el.checked;var y=window.scrollY;render();window.scrollTo(0,y);return;}
+  e.preventDefault();
+  A[act]&&A[act](arg,el);
+});
+document.addEventListener('click',function(e){var el=e.target.closest('.sheet [data-act]');if(!el)return;e.preventDefault();var a=el.getAttribute('data-act');A[a]&&A[a](el.getAttribute('data-arg'),el);});
+function curBlank(){var r=parts()[0];
+  if(r==='practice'&&view.p)return {q:QBY[view.p.id],get:function(){return view.p.sel;},set:function(v){view.p.sel=v;},btn:'pSubmit'};
+  if(r==='random'||r==='book'){var k=view.s&&view.s.key;if(!k)return null;var ses=sget(k,null);var id=ses.ids[ses.idx];
+    return {q:QBY[id],get:function(){return ((sget(k,null).ans[id])||{sel:[]}).sel;},set:function(v){var s=sget(k,null);var a=s.ans[id]||{sel:[],revealed:false};a.sel=v;s.ans[id]=a;sset(k,s);},btn:'sSubmit'};}
+  if(r==='exam'){var s2=sget('ses.exam',null);if(!s2)return null;var id2=s2.ids[s2.idx];
+    return {q:QBY[id2],get:function(){return ((sget('ses.exam',null).ans[id2])||{sel:[]}).sel;},set:function(v){var s=sget('ses.exam',null);var a=s.ans[id2]||{sel:[]};a.sel=v;s.ans[id2]=a;sset('ses.exam',s);
+      var c=document.querySelector('[data-cell="'+s.idx+'"]');if(c)c.classList.toggle('done',hasAns(QBY[id2],v));
+      var n=s.ids.filter(function(x){return s.ans[x]&&hasAns(QBY[x],s.ans[x].sel);}).length;var an=document.getElementById('answered');if(an)an.textContent='已作答 '+n+' / '+s.ids.length;},btn:null};}
+  return null;}
+app.addEventListener('input',function(e){var k=e.target.getAttribute('data-inp');
+  if(k==='rsN'){var v=parseInt(e.target.value,10);if(v>0){view.rs.n=v;sset('rsN',v);}}
+  if(k==='kmText'){view.k.draft=e.target.value;}
+  if(k==='bl'){var c=curBlank();if(!c)return;var vals=(c.get()||[]).slice();vals[+e.target.getAttribute('data-k')]=e.target.value;c.set(vals);
+    if(c.btn){var b=document.querySelector('[data-act="'+c.btn+'"]');if(b)b.disabled=!hasAns(c.q,vals);}}
+});
+app.addEventListener('keydown',function(e){if(e.key!=='Enter'||e.target.getAttribute('data-inp')!=='bl')return;e.preventDefault();
+  var ins=[].slice.call(document.querySelectorAll('input[data-inp=bl]'));var i=ins.indexOf(e.target);
+  if(i<ins.length-1){ins[i+1].focus();return;}
+  var b=document.querySelector('[data-act=pSubmit],[data-act=sSubmit]');if(b&&!b.disabled)b.click();else e.target.blur();});
+app.addEventListener('change',function(e){if(e.target.getAttribute('data-inp')==='rsN'){var y=window.scrollY;render();window.scrollTo(0,y);}});
+var A={
+  ack:function(){sset('ack',ACK_VER);render();window.scrollTo(0,0);},
+  go:function(h){go(h);},
+  back:function(h){if(h==='back'){if(history.length>1)history.back();else go('#/');}else go(h);},
+  fav:function(id){var on=toggleFav(+id);toast(on?'已收藏':'已取消收藏');var y=window.scrollY;render();window.scrollTo(0,y);},
+  pTopic:function(t){var f=pFilter();var i=f.topics.indexOf(t);if(i<0)f.topics.push(t);else f.topics.splice(i,1);sset('pFilter',f);view={};render();},
+  pType:function(t){var f=pFilter();f.type=f.type===t?'':t;sset('pFilter',f);view={};render();},
+  pReset:function(){sset('pFilter',{topics:[],type:''});view={};render();},
+  pick:function(oi){oi=+oi;var r=parts()[0];if(r==='practice')pPick(oi);else if(r==='exam')ePick(oi);else sAnswer(function(a,q){if(a.revealed)return;if(q.type==='single'){a.sel=[oi];a.revealed=true;}else{var i=a.sel.indexOf(oi);if(i<0)a.sel.push(oi);else a.sel.splice(i,1);}});},
+  pSubmit:function(){var vs=view.p,q=QBY[vs.id];if(!hasAns(q,vs.sel))return;vs.revealed=true;setRec(q.id,vs.sel,isRight(q,vs.sel));render();},
+  pView:function(){var vs=view.p,q=QBY[vs.id];vs.revealed=true;vs.viewed=true;setRec(q.id,vs.sel,false,true);render();},
+  pRedo:function(){var vs=view.p;vs.sel=[];vs.revealed=false;vs.viewed=false;var r=rec();delete r[vs.id];sset('rec',r);render();},
+  pMove:function(d){var list=pList();var p=Math.max(0,Math.min(list.length-1,sget(pKey(),0)+(+d)));sset(pKey(),p);view.p=null;render();window.scrollTo(0,0);},
+  pSheet:function(){pSheet();},
+  pJump:function(i){sset(pKey(),+i);view.p=null;closeSheet();render();window.scrollTo(0,0);},
+  pClear:function(){if(!confirm('确定清空全部练习记录？错题本和收藏不受影响。'))return;sset('rec',{});sdel(pKey());view={};closeSheet();render();toast('已清空');},
+  rsTopic:function(t){var st=view.rs;var i=st.topics.indexOf(t);if(i<0)st.topics.push(t);else st.topics.splice(i,1);sset('rsTopics',st.topics);render();},
+  rsType:function(t){view.rs.type=view.rs.type===t?'':t;render();},
+  rsReset:function(){view.rs.topics=[];sset('rsTopics',[]);render();},
+  rsN:function(n){view.rs.n=+n;sset('rsN',+n);render();},
+  rsStart:function(){var st=view.rs;var pool=rsPool(st);var n=Math.max(1,Math.min(st.n,pool.length));
+    sset('ses.random',newSession(shuffle(pool).slice(0,n).map(function(q){return q.id;})));sset('rsLast',{topics:st.topics,type:st.type,n:n});go('#/random/run');},
+  rsAgain:function(){var L=sget('rsLast',{topics:[],type:'',n:20});view.rs={topics:L.topics,type:L.type,n:L.n};A.rsStart();},
+  sSubmit:function(){sAnswer(function(a,q){if(hasAns(q,a.sel))a.revealed=true;});},
+  sView:function(){sAnswer(function(a){a.revealed=true;a.viewed=true;});},
+  sMove:function(d){var k=view.s.key;var ses=sget(k,null);ses.idx=Math.max(0,ses.idx+(+d));sset(k,ses);render();window.scrollTo(0,0);},
+  sQuit:function(){var k=view.s.key;var ses=sget(k,null);if(!confirm('结束本组练习，直接看结果？'))return;ses.idx=ses.ids.length;sset(k,ses);render();},
+  bookRun:function(w){var ids=(w==='fav'?favs():wrongs()).filter(function(id){return QBY[id];});if(!ids.length)return;sset('ses.book-'+w,newSession(shuffle(ids)));go('#/book/'+w+'/run');},
+  bookDel:function(x){var p=x.split(':');var id=+p[1];if(p[0]==='fav')toggleFav(id);else delWrong(id);render();},
+  bookClear:function(w){if(!confirm(w==='fav'?'确定清空全部收藏？':'确定清空错题本？'))return;sset(w==='fav'?'fav':'wrong',[]);render();toast('已清空');},
+  examStart:function(){var ses=sget('ses.exam',null);if(ses&&!ses.done&&Date.now()-ses.start<EXAM_SEC*1000&&!confirm('有一场考试还没交卷，确定放弃并重新开始？'))return;examStart();},
+  eMove:function(d){var ses=sget('ses.exam',null);ses.idx=Math.max(0,Math.min(ses.ids.length-1,ses.idx+(+d)));sset('ses.exam',ses);render();window.scrollTo(0,0);},
+  eJump:function(i){var ses=sget('ses.exam',null);ses.idx=+i;sset('ses.exam',ses);render();},
+  eSubmit:function(){var ses=sget('ses.exam',null);var left=ses.ids.filter(function(x){return !(ses.ans[x]&&hasAns(QBY[x],ses.ans[x].sel));}).length;
+    if(!confirm(left?'还有 '+left+' 题没作答，确定交卷？':'确定交卷？'))return;examSubmit(false);},
+  practiceTopic:function(t){sset('pFilter',{topics:[t],type:''});go('#/practice');},
+  examRedoWrong:function(i){var x=sget('examHist',[])[+i];if(!x)return;var ids=x.detail.filter(function(d){return d.pts<PTS;}).map(function(d){return d.id;});if(!ids.length)return;sset('ses.random',newSession(shuffle(ids)));go('#/random/run');},
+  kmShow:function(){view.k.shown=true;render();},
+  kmRestart:function(){var i=view.k.i;view.k={i:i,shown:false,ck:{},draft:''};render();window.scrollTo(0,0);},
+  kmFinish:function(s){var i=view.k.i;var all=sget('kmDone',{});var x=all[i]||{n:0};x.n++;x.t=Date.now();x.last=s;all[i]=x;sset('kmDone',all);toast('已记录，第 '+x.n+' 次');render();},
+  resetAll:function(){if(!confirm('确定清空本机全部练习记录、错题本、收藏、考试成绩和讲解自测记录？此操作不能撤销。'))return;['rec','wrong','fav','examHist','kmDone','ses.exam','ses.random','ses.book-wrong','ses.book-fav','pFilter','rsTopics','rsN','rsLast'].forEach(sdel);
+    try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(NS+'pPos.')===0)localStorage.removeItem(k);});}catch(e){}toast('已清空');go('#/');}
+};
+render();
+})();
+</script>
+</body>
+</html>
